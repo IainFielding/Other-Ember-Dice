@@ -10,34 +10,34 @@ Ember's six moons already have official dice in Ember Lunar Dice, so they aren't
 
 ## The dice
 
-Every set has a d2, d4, d6, d8, d10, d12, d20, d100, a Fate die (`/roll 1df`) and a coin. Sets marked ✨ also glow.
+Every set has a d2, d4, d6, d8, d10, d12, d20, d100, a Fate die (`/roll 1df`) and a coin. These are the d20s, as they look in Foundry. Sets marked ✨ also glow.
 
-As on the official dice, Ember's swirl takes the place of the highest number on every die except the d4. You can [change that](#the-highest-side) to the D&D ampersand or the number.
+As on the official dice, Ember's swirl takes the place of the highest number on every die except the d4. So on these d20s, the swirl is the 20. You can [change that](#the-highest-side) to the D&D ampersand or the number.
 
 ### Ember Cosmos
 
 <table>
   <tr>
     <td align="center" valign="top" width="25%">
-      <img src="assets/dice/lantyr/picture.webp" width="128" alt="The Lantyr d20"><br>
+      <img src="docs/moving/lantyr.webp" width="190" alt="The Lantyr d20"><br>
       <b>Lantyr ✨</b><br>The sun's fire, in slow brushstrokes
     </td>
     <td align="center" valign="top" width="25%">
-      <img src="assets/dice/luxarum/picture.webp" width="128" alt="The Luxarum d20"><br>
+      <img src="docs/moving/luxarum.webp" width="190" alt="The Luxarum d20"><br>
       <b>Luxarum</b><br>Shafts of golden light over ivory
     </td>
     <td align="center" valign="top" width="25%">
-      <img src="assets/dice/primordis/picture.webp" width="128" alt="The Primordis d20"><br>
+      <img src="docs/moving/primordis.webp" width="190" alt="The Primordis d20"><br>
       <b>Primordis</b><br>Petals tumbling through crimson shadow
     </td>
     <td align="center" valign="top" width="25%">
-      <img src="assets/dice/signara/picture.webp" width="128" alt="The Signara d20"><br>
+      <img src="docs/moving/signara.webp" width="190" alt="The Signara d20"><br>
       <b>Signara</b><br>Glowing lines that fold through each other
     </td>
   </tr>
   <tr>
     <td align="center" valign="top" width="25%">
-      <img src="assets/dice/heart/picture.webp" width="128" alt="The Heart of Ember d20"><br>
+      <img src="docs/moving/heart.webp" width="190" alt="The Heart of Ember d20"><br>
       <b>Heart of Ember ✨</b><br>Glowing blobs of lifeforce that rise, join and part like a lava lamp
     </td>
   </tr>
@@ -48,37 +48,37 @@ As on the official dice, Ember's swirl takes the place of the highest number on 
 <table>
   <tr>
     <td align="center" valign="top" width="25%">
-      <img src="assets/dice/arcturian/picture.webp" width="128" alt="The Arcturian d20"><br>
+      <img src="docs/moving/arcturian.webp" width="190" alt="The Arcturian d20"><br>
       <b>Arcturian</b><br>Wind crossing wheat fields
     </td>
     <td align="center" valign="top" width="25%">
-      <img src="assets/dice/cascilian/picture.webp" width="128" alt="The Cascilian d20"><br>
+      <img src="docs/moving/cascilian.webp" width="190" alt="The Cascilian d20"><br>
       <b>Cascilian</b><br>Sunlight through shallow sea
     </td>
     <td align="center" valign="top" width="25%">
-      <img src="assets/dice/kithil/picture.webp" width="128" alt="The Kithil d20"><br>
+      <img src="docs/moving/kithil.webp" width="190" alt="The Kithil d20"><br>
       <b>Kithil</b><br>Ember's six moons, waxing and waning
     </td>
     <td align="center" valign="top" width="25%">
-      <img src="assets/dice/lumek/picture.webp" width="128" alt="The Lumek d20"><br>
+      <img src="docs/moving/lumek.webp" width="190" alt="The Lumek d20"><br>
       <b>Lumek ✨</b><br>Fireballs streaking through smoke at sunset
     </td>
   </tr>
   <tr>
     <td align="center" valign="top" width="25%">
-      <img src="assets/dice/oaken/picture.webp" width="128" alt="The Oaken d20"><br>
+      <img src="docs/moving/oaken.webp" width="190" alt="The Oaken d20"><br>
       <b>Oaken</b><br>Northern lights over dark pines
     </td>
     <td align="center" valign="top" width="25%">
-      <img src="assets/dice/ordani/picture.webp" width="128" alt="The Ordani d20"><br>
+      <img src="docs/moving/ordani.webp" width="190" alt="The Ordani d20"><br>
       <b>Ordani</b><br>Festival lanterns over red silk
     </td>
     <td align="center" valign="top" width="25%">
-      <img src="assets/dice/tayan/picture.webp" width="128" alt="The Tayan d20"><br>
+      <img src="docs/moving/tayan.webp" width="190" alt="The Tayan d20"><br>
       <b>Tayan ✨</b><br>Brushed steel, with aethyra glowing in the seams
     </td>
     <td align="center" valign="top" width="25%">
-      <img src="assets/dice/waerd/picture.webp" width="128" alt="The Waerd d20"><br>
+      <img src="docs/moving/waerd.webp" width="190" alt="The Waerd d20"><br>
       <b>Waerd</b><br>Monster hide with a sliding sheen
     </td>
   </tr>
@@ -89,33 +89,33 @@ As on the official dice, Ember's swirl takes the place of the highest number on 
 <table>
   <tr>
     <td align="center" valign="top" width="25%">
-      <img src="assets/dice/katu/picture.webp" width="128" alt="The Katu d20"><br>
+      <img src="docs/moving/katu.webp" width="190" alt="The Katu d20"><br>
       <b>Katu ✨</b><br>A storm, with lightning strikes
     </td>
     <td align="center" valign="top" width="25%">
-      <img src="assets/dice/nite/picture.webp" width="128" alt="The Nite d20"><br>
+      <img src="docs/moving/nite.webp" width="190" alt="The Nite d20"><br>
       <b>Nite ✨</b><br>Lava moving between plates of basalt
     </td>
     <td align="center" valign="top" width="25%">
-      <img src="assets/dice/spectra/picture.webp" width="128" alt="The Spectra d20"><br>
+      <img src="docs/moving/spectra.webp" width="190" alt="The Spectra d20"><br>
       <b>Spectra</b><br>Drifting colours and motes of magic
     </td>
     <td align="center" valign="top" width="25%">
-      <img src="assets/dice/venave/picture.webp" width="128" alt="The Ven'avé d20"><br>
+      <img src="docs/moving/venave.webp" width="190" alt="The Ven'avé d20"><br>
       <b>Ven'avé</b><br>Threads of fate over the stars
     </td>
   </tr>
   <tr>
     <td align="center" valign="top" width="25%">
-      <img src="assets/dice/sockets/picture.webp" width="128" alt="The Sockets d20"><br>
+      <img src="docs/moving/sockets.webp" width="190" alt="The Sockets d20"><br>
       <b>Sockets</b><br>Souls passing over pale stone
     </td>
     <td align="center" valign="top" width="25%">
-      <img src="assets/dice/steelsong/picture.webp" width="128" alt="The Steelsong d20"><br>
+      <img src="docs/moving/steelsong.webp" width="190" alt="The Steelsong d20"><br>
       <b>Steelsong ✨</b><br>Hot steel, struck by a hammer
     </td>
     <td align="center" valign="top" width="25%">
-      <img src="assets/dice/aythorn/picture.webp" width="128" alt="The Aythorn d20"><br>
+      <img src="docs/moving/aythorn.webp" width="190" alt="The Aythorn d20"><br>
       <b>Aythorn</b><br>Flowers opening among vines
     </td>
   </tr>
@@ -131,11 +131,11 @@ There are two more sets, for things Ember keeps secret from players.
 <table>
   <tr>
     <td align="center" valign="top" width="25%">
-      <img src="assets/dice/abyss/picture.webp" width="128" alt="The Abyss d20"><br>
+      <img src="docs/moving/abyss.webp" width="190" alt="The Abyss d20"><br>
       <b>The Abyss</b><br>Something glowing behind dark tendrils
     </td>
     <td align="center" valign="top" width="25%">
-      <img src="assets/dice/sitheera/picture.webp" width="128" alt="The Sitheera d20"><br>
+      <img src="docs/moving/sitheera.webp" width="190" alt="The Sitheera d20"><br>
       <b>Sitheera</b><br>Eyes that open, look about and blink
     </td>
   </tr>
