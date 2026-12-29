@@ -593,7 +593,7 @@ const canMove = material => !!(material.userData?.animated || material.userData?
  * @param {object} shader
  * @param {string} set
  * @param {{value: number}} time    Dice So Nice's clock, in seconds.
- * @param {boolean} moving          Whether the player wants movement. If not, everything is drawn but stays still.
+ * @param {boolean} moving          Whether whoever rolled wants movement. If not, everything is drawn but stays still.
  * @param {string} [die]            Which die it is, such as "d20".
  */
 export function addMovement(shader, set, time, moving, die = "d20") {
@@ -694,22 +694,38 @@ export function keepDrawing(dice3d) {
 }
 
 /**
+ * Add the choice to the options of each set that moves, in Dice So Nice's settings. Whoever rolls picks, and everyone sees the same.
+ * @param {object} factory                    Dice So Nice's `DiceFactory`.
+ * @param {(key: string) => string} localize
+ */
+export function offerMovement(factory, localize) {
+  for ( const set of Object.keys(ANIMATED) ) {
+    const system = factory?.systems?.get(systemId(set));
+    if ( !system?.addSettingBoolean ) continue;
+    system.addSettingBoolean({ id: "animate", name: localize("SOGROM_EMBER_DICE.Animate.Name"), defaultValue: true });
+    // It read what's saved when it was added, before it had this
+    system.loadSettings();
+  }
+}
+
+/**
  * Make the animated sets move. If Dice So Nice has changed too much for that, they're left without what moves.
  * @param {object} dice3d         Dice So Nice's API.
- * @param {boolean} moving
  */
-export function animateDice(dice3d, moving) {
+export function animateDice(dice3d) {
   const redraw = keepDrawing(dice3d);
   for ( const set of Object.keys(ANIMATED) ) {
     const system = dice3d.DiceFactory?.systems?.get(systemId(set));
     const time = dice3d.uniforms?.time;
     const sky = skyUniforms(set).emberSky;
     if ( !time || !system?.registerProcessMaterialCallback || !system.registerBeforeShaderCompileCallback ) continue;
-    system.registerProcessMaterialCallback((type, material) => {
+    system.registerProcessMaterialCallback((type, material, appearance) => {
       if ( !canMove(material) ) return;
       material.userData.emberDie = type;
-      // Dice So Nice 7 draws dice that are `animated` on every frame, so with movement off they mustn't be
-      if ( !moving ) Object.assign(material.userData, { animated: false, stopped: true });
+      // Whoever rolls can have theirs stay still. Dice with different options never share a material. Dice So Nice 7 draws dice
+      // that are `animated` on every frame, so those mustn't be
+      const moving = appearance?.systemSettings?.animate !== false;
+      Object.assign(material.userData, { animated: moving, stopped: !moving });
       // Materials with the same key share a compiled shader, and by default all of Dice So Nice's models have the same
       // one. Without its own, this set's fire, stars or eyes would turn up on other dice
       material.customProgramCacheKey = () => `${systemId(set)}-animated`;
@@ -721,7 +737,7 @@ export function animateDice(dice3d, moving) {
       };
     });
     system.registerBeforeShaderCompileCallback((shader, material) => {
-      if ( canMove(material) ) addMovement(shader, set, time, moving, material.userData.emberDie);
+      if ( canMove(material) ) addMovement(shader, set, time, material.userData.animated, material.userData.emberDie);
     });
   }
 }

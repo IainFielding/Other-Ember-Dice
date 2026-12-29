@@ -182,7 +182,9 @@ Every set moves while it's on the table.
 
 - **Seeing it for longer:** Dice So Nice clears dice away two seconds after they land. To give them longer, raise **Millisecs Before Hiding** or turn off **Automatically Hide** in its settings.
 - **Seeing the glow:** turn on **Realistic lighting** and **Glowing lights** in Dice So Nice's settings.
-- **Keeping dice still:** turn off **Animated dice** in this module's settings. Each player has their own setting, so try this if dice slow your computer down.
+- **Keeping dice still:** choose the cog beside your dice pack in Dice So Nice's settings, and turn off **Animated dice**. Each set has its own, and everyone sees your dice as you pick.
+
+If dice slow your computer down, turn down the shadows and the other graphics in Dice So Nice's settings.
 
 ## Ember's calendar
 
