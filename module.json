@@ -2,7 +2,7 @@
   "id": "sogrom-ember-dice",
   "title": "Sogrom's Ember Dice",
   "description": "22 more dice sets for the world of Ember, for Dice So Nice: the rest of its cosmos, its cultures and its gods. Ember's six moons have official dice, so they aren't here. For personal use only.",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371"
