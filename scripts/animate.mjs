@@ -35,19 +35,19 @@ export const ANIMATED = {
     totalEmissiveRadiance += ${rgb(255, 176, 50)} * stroke * smoothstep(0.45, 0.8, swirl.y) * (0.28 + (0.34 * high) - (0.16 * low)) * emberRoom;
     emberGlow = ${rgb(255, 150, 36)} * stroke * smoothstep(0.45, 0.8, swirl.y) * (0.40 + (0.35 * high) - (0.25 * low)) * emberRoom;`,
   luxarum: /* glsl */`
-    // Shafts of golden light sweeping over ivory, with motes rising through them
+    // Shafts of light sweeping through deep gold, with motes rising through them
     float across = dot(emberSpot, vec3(0.68, -0.22, 0.70)), along = dot(emberSpot, vec3(0.50, 0.83, -0.23));
     float shaft = emberNoise(vec3((across / 21.0) + (emberTime * 0.06), along / 130.0, emberTime * 0.13)).x;
     shaft = (shaft * 0.86) + (0.14 * emberNoise(vec3((across / 6.0) - (emberTime * 0.12), along / 130.0, 9.0)).x);
-    vec3 light = mix(${rgb(232, 178, 82)}, ${rgb(248, 226, 168)}, smoothstep(0.22, 0.50, shaft));
-    light = mix(light, ${rgb(255, 254, 242)}, smoothstep(0.50, 0.74, shaft));
+    vec3 light = mix(${rgb(176, 112, 10)}, ${rgb(236, 178, 26)}, smoothstep(0.22, 0.50, shaft));
+    light = mix(light, ${rgb(255, 232, 118)}, smoothstep(0.50, 0.74, shaft));
     vec3 which, where;
     float away = emberSpeck((emberSpot - (vec3(0.50, 0.83, -0.23) * emberTime * 3.0)) / 11.0, which, where);
     float mote = (1.0 - smoothstep(0.10, 0.24, away)) * step(0.35 - (0.35 * emberSky), which.x);
-    // Richer gold between the shafts when the realm is at its height
-    light = mix(light, ${rgb(250, 176, 44)}, emberSky * 0.85 * (1.0 - smoothstep(0.34, 0.60, shaft)));
-    diffuseColor.rgb = mix(diffuseColor.rgb, mix(light, ${rgb(255, 255, 246)}, mote), emberRoom);
-    totalEmissiveRadiance += ${rgb(255, 220, 140)} * ((smoothstep(0.52, 0.78, shaft) * 0.22) + (mote * 0.35)) * (1.0 + (1.5 * emberSky)) * emberRoom;`,
+    // Brighter shafts when the realm is at its height
+    light = mix(light, ${rgb(255, 214, 60)}, emberSky * 0.7 * smoothstep(0.30, 0.55, shaft));
+    diffuseColor.rgb = mix(diffuseColor.rgb, mix(light, ${rgb(255, 250, 206)}, mote), emberRoom);
+    totalEmissiveRadiance += ${rgb(255, 196, 60)} * ((smoothstep(0.52, 0.78, shaft) * 0.22) + (mote * 0.35)) * (1.0 + (1.5 * emberSky)) * emberRoom;`,
   primordis: /* glsl */`
     // Petals of the first forest tumbling through its shadows
     float mist = emberSmoke(emberSpot + 60.0, emberTime * 0.7);
@@ -199,33 +199,73 @@ export const ANIMATED = {
     totalEmissiveRadiance += ((fire * ball * 0.45) + (${rgb(255, 120, 30)} * ((trail * 0.16) + (spark * 0.30))) + (dusk * glow * 0.12)) * (1.0 + (0.4 * emberSky)) * emberRoom;
     emberGlow = ((fire * ball * 0.9) + (${rgb(255, 120, 30)} * ((trail * 0.12) + (spark * 0.6)))) * emberRoom;`,
   oaken: /* glsl */`
-    // The northern lights over dark pines
-    vec3 up = vec3(0.24, 0.90, 0.36);
-    vec3 level = emberSpot - (up * dot(emberSpot, up) * 0.80);
-    vec3 bend = emberBend((level / 34.0) + (vec3(0.5, 0.2, -0.4) * emberTime * 0.06)) - 0.5;
-    vec3 sky = emberNoise((level + (bend * 60.0) + (vec3(0.6, 0.1, -0.5) * emberTime * 2.2)) / 27.0);
-    float curtain = smoothstep(0.52, 1.0, 1.0 - abs((2.0 * sky.x) - 1.0));
-    float fine = 0.65 + (0.35 * sin((dot(level, vec3(0.8, 0.0, -0.6)) * 0.9) + (bend.x * 16.0) + (emberTime * 0.8)));
-    vec3 light = mix(${rgb(40, 226, 140)}, ${rgb(130, 90, 230)}, smoothstep(0.36, 0.68, sky.y));
-    diffuseColor.rgb *= mix(1.0, 0.65, emberRoom);
-    diffuseColor.rgb = mix(diffuseColor.rgb, light, curtain * fine * clamp(0.80 + (0.35 * emberSky), 0.45, 0.95) * emberRoom);
-    totalEmissiveRadiance += light * curtain * curtain * fine * (0.34 + (0.26 * emberSky)) * emberRoom;`,
+    // Snow falling through dark pines, below a frozen waterfall
+    vec2 at = vec2(dot(emberSpot, emberAlong), dot(emberSpot, emberUp)) / emberReach;
+    vec3 own = emberHash(floor((emberFacing * 9.0) + 0.5) + 40.0);
+    float night = max(emberSky, 0.0), day = max(-emberSky, 0.0);
+    // The ice, in long streaks that catch the light one after another
+    float streak = emberNoise(vec3(at.x * 7.0, at.y * 0.8, own.x * 90.0)).x;
+    float fine = emberNoise(vec3(at.x * 19.0, at.y * 1.7, own.y * 90.0)).y;
+    float gleam = emberNoise(vec3(at.x * 3.0, (at.y * 1.4) + (emberTime * 0.35), own.z * 90.0)).z;
+    float ice = clamp((streak * 0.75) + (fine * 0.45) - 0.1, 0.0, 1.0);
+    vec3 view = mix(${rgb(34, 74, 104)}, ${rgb(150, 198, 220)}, ice);
+    view = mix(view, ${rgb(226, 244, 252)}, smoothstep(0.55, 0.80, gleam) * smoothstep(0.45, 0.85, ice) * 0.8);
+    // The faintest of northern lights over it, only at night
+    view *= 1.0 - (0.62 * night) + (0.12 * day);
+    view += mix(${rgb(30, 150, 110)}, ${rgb(80, 70, 170)}, own.x) * smoothstep(0.35, 0.75, gleam) * smoothstep(-0.2, 1.2, at.y) * 0.45 * night;
+    // Mist at its foot, then three rows of pines, each nearer and darker, and taller at the sides like a gap in the forest
+    view = mix(view, ${rgb(176, 208, 222)} * (1.0 - (0.6 * night)), smoothstep(0.7, -0.8, at.y) * 0.6);
+    float white = 0.0, edge = max(emberPixel / emberReach, 0.012);
+    for ( float row = 0.0; row < 3.0; row++ ) {
+      float gap = 0.40 + (row * 0.16), place = (at.x / gap) + (own[int(row)] * 7.0) + (row * 0.37), tree = floor(place);
+      vec3 which = emberHash(vec3(tree, row, own.y * 60.0) + 9.0);
+      float across = abs(place - tree - 0.5 - ((which.x - 0.5) * 0.3)) * gap;
+      float top = 0.42 - (row * 0.46) + (which.y * 0.42) + (min(abs(at.x), 1.5) * (0.22 + (row * 0.10))), below = top - at.y;
+      // Boughs that droop at their ends, and get longer further down
+      float bough = fract((below - (across * 0.5)) * (6.5 - (row * 1.2)));
+      float wide = min(0.012 + (below * 0.21), gap * 0.47) * mix(0.58, 1.0, bough);
+      float pine = (1.0 - smoothstep(wide - edge, wide + edge, across)) * step(0.0, below);
+      vec3 needles = mix(${rgb(88, 134, 148)}, ${rgb(8, 38, 34)}, sqrt(row / 2.0)) * mix(1.12, 0.88, bough);
+      // A dusting of snow on the top of each
+      float snow = (1.0 - smoothstep(0.0, 0.35, bough)) * (1.0 - smoothstep(0.10, 0.45, below)) * smoothstep(0.0, 0.05, below);
+      needles = mix(needles, ${rgb(206, 226, 234)}, snow * 0.6) * (1.0 - (0.45 * night));
+      view = mix(view, needles, pine);
+      // More mist between the rows
+      view = mix(view, ${rgb(150, 186, 202)} * (1.0 - (0.6 * night)), smoothstep(0.1, -1.0, at.y) * (0.30 - (row * 0.14)));
+    }
+    // Snowfall, near and far
+    for ( float layer = 0.0; layer < 2.0; layer++ ) {
+      float size = 0.36 - (layer * 0.14);
+      vec2 fall = vec2(at.x + (sin((emberTime * 0.5) + (at.y * 2.0) + layer) * 0.06), at.y + (emberTime * (0.16 - (layer * 0.05)))) / size;
+      vec3 flake = emberHash(vec3(floor(fall), 20.0 + layer + (own.z * 50.0)));
+      white += (1.0 - smoothstep(0.05, 0.13, length(fract(fall) - 0.25 - (flake.xy * 0.5)))) * step(0.55, flake.z) * (0.95 - (layer * 0.3));
+    }
+    view = mix(view, ${rgb(240, 248, 252)}, clamp(white, 0.0, 1.0) * (1.0 - (0.25 * night)));
+    diffuseColor.rgb = mix(diffuseColor.rgb, view, emberRoom);
+    totalEmissiveRadiance += view * 0.05 * emberRoom;`,
   ordani: /* glsl */`
-    // Festival lanterns drifting over the city, near ones and far ones
-    float silk = emberSmoke(emberSpot + 110.0, emberTime * 0.5);
-    diffuseColor.rgb *= mix(1.0, mix(0.45, 1.35, silk), emberRoom);
-    vec3 which, where, which2, where2;
-    vec3 rise = vec3(0.25, 0.80, 0.45) * emberTime;
-    float near = emberSpeck((emberSpot - (rise * 2.2)) / 25.0, which, where);
-    float far = emberSpeck((emberSpot - (rise * 1.1) + 50.0) / 12.0, which2, where2);
-    float flicker = 0.85 + (0.15 * sin((emberTime * mix(1.5, 3.0, which.y)) + (which.z * 6.2832)));
-    float shut = 0.2 - (emberSky * (emberSky > 0.0 ? 0.2 : 0.35));      // Few are lit by day, and all by night
-    float lamp = (1.0 - smoothstep(0.13, 0.20, near)) * step(shut, which.x) * flicker;
-    float halo = (1.0 - smoothstep(0.10, 0.35, near)) * step(shut, which.x) * flicker;
-    float small = (1.0 - smoothstep(0.08, 0.22, far)) * step(0.45 - (0.30 * emberSky), which2.x) * 0.75;
-    vec3 warm = mix(${rgb(255, 150, 40)}, ${rgb(255, 224, 132)}, clamp(lamp + small, 0.0, 1.0));
-    diffuseColor.rgb = mix(diffuseColor.rgb, warm, max(max(lamp, halo * 0.55), small) * emberRoom);
-    totalEmissiveRadiance += warm * ((lamp * 0.5) + (halo * 0.18) + (small * 0.3)) * (1.0 + (0.5 * emberSky)) * emberRoom;`,
+    // Silks in every colour among the city's red
+    vec3 bend = emberBend((emberSpot / 60.0) + (vec3(0.3, -0.4, 0.35) * emberTime * 0.06)) - 0.5;
+    float flow = (dot(emberSpot, vec3(0.42, 0.66, -0.62)) / 34.0) + (bend.x * 2.4) + (emberTime * 0.03);
+    float ribbon = floor(flow), part = fract(flow), dye = mod(ribbon, 6.0);
+    // Every other one is red. The rest take turns
+    vec3 silk = ${rgb(168, 22, 32)};
+    if ( dye == 1.0 ) silk = ${rgb(10, 116, 126)};
+    else if ( dye == 3.0 ) silk = ${rgb(220, 132, 16)};
+    else if ( dye == 5.0 ) silk = ${rgb(98, 40, 140)};
+    float fold = 0.5 + (0.5 * sin((part * 12.566) + (bend.y * 7.0)));
+    // Each lies over the next, with a gold hem
+    silk *= mix(0.55, 1.15, fold) * mix(0.5, 1.0, smoothstep(0.0, 0.14, part));
+    silk += ${rgb(255, 214, 170)} * pow(fold, 6.0) * 0.12;
+    float hem = smoothstep(0.95, 0.95 + max(emberPixel * 0.045, 0.01), part) * (1.0 - smoothstep(0.985, 1.0, part));
+    silk = mix(silk, ${rgb(236, 184, 84)}, hem * 0.85);
+    // By day they're bright. At night they're deeper, with warm lamplight drifting over them
+    float night = max(emberSky, 0.0), day = max(-emberSky, 0.0);
+    float lamp = smoothstep(0.48, 0.78, emberNoise((emberSpot + (vec3(0.5, -0.4, 0.6) * emberTime * 3.0)) / 34.0).z);
+    silk *= 1.0 - (0.45 * night) + (0.12 * day);
+    silk += ((silk * 1.5) + ${rgb(96, 44, 10)}) * lamp * mix(0.10, 0.62, night);
+    diffuseColor.rgb = mix(diffuseColor.rgb, silk, emberRoom);
+    totalEmissiveRadiance += silk * mix(0.04, 0.05 + (0.22 * lamp), night) * emberRoom;`,
   tayan: /* glsl */`
     // Brushed steel with light sliding over it, and aethyra glowing through its seams
     float across = dot(emberSpot, vec3(0.62, 0.35, 0.70)), along = dot(emberSpot, vec3(-0.66, 0.72, 0.22));
@@ -359,7 +399,11 @@ export const ANIMATED = {
     float wide = at.y > 0.45 ? sqrt(max(0.09 - ((at.y - 0.45) * (at.y - 0.45)), 0.0)) : 0.30 * (1.0 - tail);
     float soul = (1.0 - smoothstep(wide * 0.45, wide + 0.05, abs(at.x))) * step(0.01, wide) * step(0.5, size) * step(0.15, which.x);
     diffuseColor.rgb = mix(diffuseColor.rgb, mix(${rgb(60, 170, 190)}, ${rgb(8, 112, 146)}, 1.0 - tail), soul * 0.92 * emberRoom);
-    totalEmissiveRadiance += ${rgb(30, 180, 200)} * soul * 0.16 * emberRoom;`,
+    // A few carry a star like the ones in his eyes
+    vec2 eye = abs(at - vec2(0.0, 0.45));
+    float star = (1.0 - smoothstep(0.10, 0.19, sqrt(eye.x) * sqrt(eye.y) * 1.6 + (max(eye.x, eye.y) * 0.45))) * soul * step(0.62, which.y);
+    diffuseColor.rgb = mix(diffuseColor.rgb, ${rgb(255, 146, 36)}, star * emberRoom);
+    totalEmissiveRadiance += ((${rgb(30, 180, 200)} * soul * 0.16 * (1.0 - star)) + (${rgb(255, 130, 30)} * star * 0.5)) * emberRoom;`,
   steelsong: /* glsl */`
     // Hot steel on the anvil. Each hammer blow lands somewhere new and sends out a ring of heat and sparks
     vec3 grain = emberNoise(emberSpot / vec3(30.0, 24.0, 34.0));
@@ -442,6 +486,8 @@ const HIDDEN = 500;
 const NOISE = /* glsl */`
   // Which way the die's surface faces here, and how far apart pixels are on it
   vec3 emberFacing;
+  // Which way is up for the side's number, and along it. Only for sets that use them
+  vec3 emberUp, emberAlong;
   float emberPixel;
   vec3 emberGlow = vec3(0.0);
   // Turned so that a die's flat sides pass through a grid at every depth
@@ -519,6 +565,18 @@ const GLOW_ONLY = `if ( globalBloom > 0.5 ) {
       return;
     }`;
 
+// Every side's part of the pictures is the same way up as its number, so how those run over the die says which way that is
+const UPRIGHT = /* glsl */`
+    vec2 emberAcross = dFdx(vMapUv * 7.0), emberDown = dFdy(vMapUv * 7.0);
+    emberUp = ((dFdx(emberSpot) * emberDown.x) - (dFdy(emberSpot) * emberAcross.x)) * sign((emberAcross.x * emberDown.y) - (emberAcross.y * emberDown.x));
+    emberUp = normalize(emberUp - (emberFacing * dot(emberUp, emberFacing)));
+    emberAlong = cross(emberUp, emberFacing);`;
+
+/** How far the middle of each die's sides is from their edges, from tools/dice/shapes.py. */
+export const REACH = { d2: 90, d4: 56.6, d6: 52, d8: 40.8, d10: 29.2, d12: 44.2, d20: 30.4, d100: 29.2, df: 52 };
+
+const upright = set => ANIMATED[set].includes("emberUp");
+
 const glows = set => ANIMATED[set].includes("emberGlow");
 
 /** Whether Katu's lightning is about to show or hasn't faded yet. Between strikes there's no need to draw the glow. */
@@ -536,19 +594,22 @@ const canMove = material => !!(material.userData?.animated || material.userData?
  * @param {string} set
  * @param {{value: number}} time    Dice So Nice's clock, in seconds.
  * @param {boolean} moving          Whether the player wants movement. If not, everything is drawn but stays still.
+ * @param {string} [die]            Which die it is, such as "d20".
  */
-export function addMovement(shader, set, time, moving) {
+export function addMovement(shader, set, time, moving, die = "d20") {
   shader.uniforms.emberTime = moving ? time : { value: 0 };
   Object.assign(shader.uniforms, skyUniforms(set));
+  shader.uniforms.emberReach = { value: REACH[die] ?? REACH.d20 };
   shader.vertexShader = `varying vec3 emberSpot;\n${shader.vertexShader}`
     .replace("#include <begin_vertex>", "#include <begin_vertex>\nemberSpot = position;");
   // The picture's alpha isn't how see-through it is, so put that back for when Dice So Nice fades the dice out
-  shader.fragmentShader = `uniform float emberTime;\nuniform float emberSky;\nuniform float emberMoons[${MOONS.length}];\nvarying vec3 emberSpot;\n${NOISE}\n${shader.fragmentShader}`
+  shader.fragmentShader = `uniform float emberTime;\nuniform float emberSky;\nuniform float emberReach;\nuniform float emberMoons[${MOONS.length}];\nvarying vec3 emberSpot;\n${NOISE}\n${shader.fragmentShader}`
     .replace("#include <map_fragment>", `#include <map_fragment>
     float emberRoom = clamp((sampledDiffuseColor.a - 0.1) / 0.9, 0.0, 1.0);
     diffuseColor.a = opacity;
     emberFacing = normalize(cross(dFdx(emberSpot), dFdy(emberSpot)));
     emberPixel = max(length(fwidth(emberSpot)), 0.0001);
+    ${upright(set) ? UPRIGHT : ""}
     ${COMPARES.test(ANIMATED[set]) ? "" : "if ( emberRoom > 0.0 ) "}{ ${ANIMATED[set]} }
     ${glows(set) && shader.uniforms.globalBloom ? GLOW_ONLY : ""}`);
 }
@@ -646,6 +707,7 @@ export function animateDice(dice3d, moving) {
     if ( !time || !system?.registerProcessMaterialCallback || !system.registerBeforeShaderCompileCallback ) continue;
     system.registerProcessMaterialCallback((type, material) => {
       if ( !canMove(material) ) return;
+      material.userData.emberDie = type;
       // Dice So Nice 7 draws dice that are `animated` on every frame, so with movement off they mustn't be
       if ( !moving ) Object.assign(material.userData, { animated: false, stopped: true });
       // Materials with the same key share a compiled shader, and by default all of Dice So Nice's models have the same
@@ -659,7 +721,7 @@ export function animateDice(dice3d, moving) {
       };
     });
     system.registerBeforeShaderCompileCallback((shader, material) => {
-      if ( canMove(material) ) addMovement(shader, set, time, moving);
+      if ( canMove(material) ) addMovement(shader, set, time, moving, material.userData.emberDie);
     });
   }
 }
