@@ -24,7 +24,7 @@ As on the official dice, Ember's swirl takes the place of the highest number on 
     </td>
     <td align="center" valign="top" width="25%">
       <img src="docs/moving/luxarum.webp" width="190" alt="The Luxarum d20"><br>
-      <b>Luxarum</b><br>Shafts of golden light over ivory
+      <b>Luxarum</b><br>Shafts of light through deep gold
     </td>
     <td align="center" valign="top" width="25%">
       <img src="docs/moving/primordis.webp" width="190" alt="The Primordis d20"><br>
@@ -67,11 +67,11 @@ As on the official dice, Ember's swirl takes the place of the highest number on 
   <tr>
     <td align="center" valign="top" width="25%">
       <img src="docs/moving/oaken.webp" width="190" alt="The Oaken d20"><br>
-      <b>Oaken</b><br>Northern lights over dark pines
+      <b>Oaken</b><br>Snow falling through dark pines, by a frozen waterfall
     </td>
     <td align="center" valign="top" width="25%">
       <img src="docs/moving/ordani.webp" width="190" alt="The Ordani d20"><br>
-      <b>Ordani</b><br>Lanterns drifting over red silk
+      <b>Ordani</b><br>Flowing silks in every colour
     </td>
     <td align="center" valign="top" width="25%">
       <img src="docs/moving/tayan.webp" width="190" alt="The Tayan d20"><br>
@@ -108,7 +108,7 @@ As on the official dice, Ember's swirl takes the place of the highest number on 
   <tr>
     <td align="center" valign="top" width="25%">
       <img src="docs/moving/sockets.webp" width="190" alt="The Sockets d20"><br>
-      <b>Sockets</b><br>Souls passing over pale stone
+      <b>Sockets</b><br>Souls passing over pale stone, a few carrying a star
     </td>
     <td align="center" valign="top" width="25%">
       <img src="docs/moving/steelsong.webp" width="190" alt="The Steelsong d20"><br>
@@ -192,8 +192,8 @@ In worlds with Ember's setting imported, 15 sets follow its calendar. Dice alrea
 |---|---|---|
 | Lantyr | Day and night | Blazes by day, burns low at night |
 | Cascilian | Day and night | Sunlight by day, moonlight at night |
-| Oaken | Day and night | The northern lights are brightest at night |
-| Ordani | Day and night | More lanterns are lit at night |
+| Oaken | Day and night | Darker at night, with a faint shimmer of northern lights |
+| Ordani | Day and night | Bright silks by day, deeper ones under drifting lamplight at night |
 | Ven'avé | Day and night | More stars at night |
 | Luxarum, Primordis, Signara | How high the realm is | Richest while it's dominant: around the Gleaning, the Blooming and the Stilling |
 | Lumek | Ragen | More fireballs and sparks |
@@ -247,7 +247,7 @@ Each set starts from Ember's paintings and what its pages say, and most of the c
 | Set | In Ember | On the dice |
 |---|---|---|
 | Lantyr | The sun, and a goddess: a vast, roiling ball of energy that people on Ember see as a gentle golden orb. She's painted in swirling strokes of yellow and orange | The same brushstrokes, flowing slowly like fire |
-| Luxarum | The Golden Realm, which looks like an eternal summer but is always at war. Its painting is all gold spires and hazy light, round a blazing core | Shafts of golden light with motes rising through them. **Our own touch:** the ivory they fall on |
+| Luxarum | The Golden Realm, which looks like an eternal summer but is always at war. Its painting is all gold spires and hazy light, round a blazing core | Shafts of light with motes rising through them, in the painting's gold |
 | Primordis | A shadowed, untamed realm of old magic under crimson boughs. Its painting has a red glow in a dark violet gorge, below a red-leaved tree | Crimson shadow, with a soft glow like the realm's in the night sky. **Our own touch:** the tumbling petals, from that tree and the realm's tie to the Blooming |
 | Signara | An azure realm where nature's laws are different and visitors lose their bearings. Its painting has a great glowing pattern of blue lines in the dark | Glowing blue lines on indigo. **Our own touch:** the way they fold through each other, for a place where space doesn't behave |
 | Heart of Ember | The source of Lifeforce, the raw energy of creation, which keeps lava, water and power moving under the world. Its page describes a giant crimson crystal wrapped in red and gold energy, but it's painted as a violet and magenta galaxy with a burning middle | The painting's colours and stars, not the crystal, with glowing blobs for the Lifeforce. **Our own touch:** they move like a lava lamp |
@@ -260,8 +260,8 @@ Each set starts from Ember's paintings and what its pages say, and most of the c
 | Cascilian | A young seafaring republic, proud of its navy, that overthrew its mage kings and banned magic. Their painting has a white harbour over bright turquoise water | Sunlight rippling through that water, with brass-coloured edges |
 | Kithil | A people who worship the moons, live by night and wear glowing tattoos. Their painting is a dark, misty green valley of glowing pools | All six moons in their phases, over the valley's greens. The moons are pale so that they stay in keeping with it |
 | Lumek | Warriors of the rust-coloured Firelands, led by the fire goddess Lumé against endless attacks by the undead. Their painting is a fortress at sunset with fireballs falling on it | That siege: burnt-orange smoke, falling fireballs and bronze edges. Ragen stirs it up because it's the moon of fire |
-| Oaken | Hardened survivors in a deadly land of giant forests and ice. Their painting is a cold, blue-green wood below a frozen waterfall | Dark pines and frosty edges. **Our own touch:** the northern lights, for a far, icy country |
-| Ordani | The people of the great port of Ordain, known for bold, colourful clothes. Their painting is a sunlit city of red roofs and domes | Red silk with gold edges. **Our own touch:** the floating lanterns. The city's Lantern Roads district is really known for its backlit shadow-picture windows |
+| Oaken | Hardened survivors in a deadly land of giant forests and ice. Their painting is a cold, blue-green wood below a frozen waterfall | Snow falling through dark pines in front of that frozen waterfall. **Our own touch:** a faint shimmer of northern lights at night, for a far, icy country |
+| Ordani | The people of the great port of Ordain, known for bold clothes in every colour. Their painting is a sunlit city of red roofs and domes | Silks in the city's red, with teal, saffron and violet among it, and gold hems. **Our own touch:** the lamplight that drifts over them at night |
 | Tayan | An industrial empire that runs on Aethyra, a dangerous alchemical liquid whose lamps bathe its cities in red-orange. Their painting has a pale fortress under a red, smoky sky | Brushed steel with red edges, and Aethyra glowing in the seams |
 | Waerd | Monster hunters who make armour and weapons from the hide, scales and bone of what they kill | Scaly hide with bone-coloured edges, in the teal that Ember gives the Waerd. **Our own touch:** the sheen that slides over it as if it still breathed |
 
@@ -275,7 +275,7 @@ Ember's page for each god describes their symbol, and that's what is on the head
 | Nite | A goddess of volcanoes and earthquakes who helps people recover from them. She looks like basalt threaded with white and grey, with hair and eyes like lava | Cracked basalt with pale threads through it, and lava moving in the gaps |
 | Spectra | The goddess of magic. Her symbol never looks quite the same twice, and swirling colours and constellations pulse on her black dress | Colours that keep drifting, with motes swirling through them |
 | Ven'avé | The goddess of fate and the stars, who sees the world as a weave of threads that come and go in flashes of light | Glittering threads over a night sky, with light running along them. **Our own touch:** they're gold, to stand out against the sky |
-| Sockets | The keeper of souls: stubborn, sarcastic and full of jokes, but kind underneath. He guides the dead to rebirth, and raised a city of pearly spires for them | Pale, pearly stone with souls passing over it. It's a calm, light set because to him death is a natural journey, not something to fear |
+| Sockets | The keeper of souls: stubborn, sarcastic and full of jokes, but kind underneath. He guides the dead to rebirth, and raised a city of pearly spires for them | Pale, pearly stone with souls passing over it. It's a calm, light set because to him death is a natural journey, not something to fear. A few of the souls carry an orange star, like the ones in his eyes |
 | Steelsong | The goddess of the forge, with skin like dark steel, molten hair and a voice like a hammer on an anvil | Hot, dark steel. Each hammer blow lands somewhere new, with a ring of heat and sparks |
 | Aythorn | A cheerful trickster who was once a Thornling, with petals for hair and a flower made of thorns as their symbol | Flowers with hooked, thorny petals, opening among vines. **Our own touch:** they follow the seasons |
 
