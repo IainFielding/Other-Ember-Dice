@@ -1,166 +1,70 @@
 # Sogrom's Ember Dice
-
-Roll with dice from the world of [Ember](https://foundryvtt.com/ember) in Foundry VTT. There are 22 animated sets for [Dice So Nice](https://foundryvtt.com/packages/dice-so-nice), for its cosmos, its cultures and its gods, and many of them change with Ember's calendar.
-
-Ember's six moons already have official dice in Ember Lunar Dice, so they aren't here. The two modules work side by side.
-
-> **Personal use only.** The dice have Ember's own symbols, swirl and font on them. Keep this repository private, and don't share or publish the module.
-
-[The dice](#the-dice) · [Installing](#installing) · [Choosing your dice](#choosing-your-dice) · [The highest side](#the-highest-side) · [Movement and glow](#movement-and-glow) · [Ember's calendar](#embers-calendar) · [Coins](#coins) · [Hidden rolls](#hidden-rolls) · [Why they look the way they do](#why-each-set-looks-the-way-it-does)
-
-## The dice
-
-Every set has a d2, d4, d6, d8, d10, d12, d20, d100, a Fate die (`/roll 1df`) and a coin. These are the d20s, as they look in Foundry. Sets marked ✨ also glow.
-
-As on the official dice, Ember's swirl takes the place of the highest number on every die except the d4. So on these d20s, the swirl is the 20. You can [change that](#the-highest-side) to the D&D ampersand or the number.
-
-### Ember Cosmos
-
+<p>A collection of dice sets inspired by our adventures through Ember. More sets are planned, but each takes time to create, so this collection will continue to grow as our adventures unfold.</p>
+<p>Every set includes a d2, d4, d6, d8, d10, d12, d20, d100 and a coin.</p>
+<p>All of the dice sets have the Ember swirl in place of the highest number on every die.&nbsp; You can change that to the D&amp;D ampersand or the number if you prefer in the Dice so Nice settings.</p>
+<p>&nbsp;</p>
+<h3>The Cosmos</h3>
+<p>&nbsp;</p>
 <table>
-  <tr>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/moving/lantyr.webp" width="190" alt="The Lantyr d20"><br>
-      <b>Lantyr ✨</b><br>The sun's fire, in slow brushstrokes
-    </td>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/moving/luxarum.webp" width="190" alt="The Luxarum d20"><br>
-      <b>Luxarum</b><br>Shafts of light through deep gold
-    </td>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/moving/primordis.webp" width="190" alt="The Primordis d20"><br>
-      <b>Primordis</b><br>Petals tumbling through crimson shadow
-    </td>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/moving/signara.webp" width="190" alt="The Signara d20"><br>
-      <b>Signara</b><br>Glowing lines that fold through each other
-    </td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/moving/heart.webp" width="190" alt="The Heart of Ember d20"><br>
-      <b>Heart of Ember ✨</b><br>Glowing blobs of lifeforce that rise, join and part like a lava lamp
-    </td>
-  </tr>
+<tbody>
+<tr>
+<td align="center" valign="top" width="20%"><img src="https://iainfielding.com/wp-content/uploads/2026/12/ember-dice-heart-d20-moving.webp" alt="The Heart of Ember d20" width="190" /><br /><strong>Heart of Ember </strong></td>
+<td align="center" valign="top" width="20%"><img src="https://iainfielding.com/wp-content/uploads/2026/12/ember-dice-secret-1-moving.webp" alt="The Abyss d20" width="190" /><br /><strong>-</strong></td>
+<td align="center" valign="top" width="20%"><img src="https://iainfielding.com/wp-content/uploads/2026/12/ember-dice-luxarum-d20-moving-1.webp" alt="The Luxarum d20" width="190" /><br /><strong>Luxarum</strong></td>
+<td align="center" valign="top" width="20%"><img src="https://iainfielding.com/wp-content/uploads/2026/12/ember-dice-primordis-d20-moving.webp" alt="The Primordis d20" width="190" /><br /><strong>Primordis</strong></td>
+<td align="center" valign="top" width="20%"><img src="https://iainfielding.com/wp-content/uploads/2026/12/ember-dice-signara-d20-moving.webp" alt="The Signara d20" width="190" /><br /><strong>Signara</strong></td>
+</tr>
+</tbody>
 </table>
-
-### Ember Cultures
-
+<h3>Prominent Ember Cultures</h3>
+<p>&nbsp;</p>
 <table>
-  <tr>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/moving/arcturian.webp" width="190" alt="The Arcturian d20"><br>
-      <b>Arcturian</b><br>Wind crossing wheat fields
-    </td>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/moving/cascilian.webp" width="190" alt="The Cascilian d20"><br>
-      <b>Cascilian</b><br>Sunlight through shallow sea
-    </td>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/moving/kithil.webp" width="190" alt="The Kithil d20"><br>
-      <b>Kithil</b><br>Ember's six moons, waxing and waning
-    </td>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/moving/lumek.webp" width="190" alt="The Lumek d20"><br>
-      <b>Lumek ✨</b><br>Fireballs streaking through smoke at sunset
-    </td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/moving/oaken.webp" width="190" alt="The Oaken d20"><br>
-      <b>Oaken</b><br>Snow falling through dark pines, by a frozen waterfall
-    </td>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/moving/ordani.webp" width="190" alt="The Ordani d20"><br>
-      <b>Ordani</b><br>Flowing silks in every colour
-    </td>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/moving/tayan.webp" width="190" alt="The Tayan d20"><br>
-      <b>Tayan ✨</b><br>Brushed steel, with aethyra glowing in the seams
-    </td>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/moving/waerd.webp" width="190" alt="The Waerd d20"><br>
-      <b>Waerd</b><br>Monster hide with a sliding sheen
-    </td>
-  </tr>
+<tbody>
+<tr>
+<td align="center" valign="top" width="20%"><img src="https://iainfielding.com/wp-content/uploads/2026/12/ember-dice-ordani-d20-moving-1.webp" alt="The Ordani d20" width="190" /><br /><strong>Ordani</strong></td>
+<td align="center" valign="top" width="20%"><img src="https://iainfielding.com/wp-content/uploads/2026/12/ember-dice-arcturian-d20-moving.webp" alt="The Arcturian d20" width="190" /><br /><strong>Arcturian</strong></td>
+<td align="center" valign="top" width="20%"><img src="https://iainfielding.com/wp-content/uploads/2026/12/ember-dice-cascilian-d20-moving.webp" alt="The Cascilian d20" width="190" /><br /><strong>Cascilian</strong></td>
+<td align="center" valign="top" width="20%"><img src="https://iainfielding.com/wp-content/uploads/2026/12/ember-dice-lumek-d20-moving.webp" alt="The Lumek d20" width="190" /><br /><strong>Lumek </strong></td>
+<td align="center" valign="top" width="20%"><img src="https://iainfielding.com/wp-content/uploads/2026/12/ember-dice-kithil-d20-moving.webp" alt="The Kithil d20" width="190" /><br /><strong>Kithil</strong></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="20%"><img src="https://iainfielding.com/wp-content/uploads/2026/12/ember-dice-waerd-d20-moving.webp" alt="The Waerd d20" width="190" /><br /><strong>Waerd</strong></td>
+<td align="center" valign="top" width="20%"><img src="https://iainfielding.com/wp-content/uploads/2026/12/ember-dice-tayan-d20-moving.webp" alt="The Tayan d20" width="190" /><br /><strong>Tayan&nbsp;</strong></td>
+</tr>
+</tbody>
 </table>
-
-### Ember Gods
-
+<h3>Regional Cultures</h3>
 <table>
-  <tr>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/moving/katu.webp" width="190" alt="The Katu d20"><br>
-      <b>Katu ✨</b><br>A storm, with lightning strikes
-    </td>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/moving/nite.webp" width="190" alt="The Nite d20"><br>
-      <b>Nite ✨</b><br>Lava moving between plates of basalt
-    </td>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/moving/spectra.webp" width="190" alt="The Spectra d20"><br>
-      <b>Spectra</b><br>Drifting colours and motes of magic
-    </td>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/moving/venave.webp" width="190" alt="The Ven'avé d20"><br>
-      <b>Ven'avé</b><br>Threads of fate over the stars
-    </td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/moving/sockets.webp" width="190" alt="The Sockets d20"><br>
-      <b>Sockets</b><br>Souls passing over pale stone, a few carrying a star
-    </td>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/moving/steelsong.webp" width="190" alt="The Steelsong d20"><br>
-      <b>Steelsong ✨</b><br>Hot steel, struck by a hammer
-    </td>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/moving/aythorn.webp" width="190" alt="The Aythorn d20"><br>
-      <b>Aythorn</b><br>Flowers opening among vines
-    </td>
-  </tr>
+<tbody>
+<tr>
+<td align="center" valign="top" width="20%"><img src="https://iainfielding.com/wp-content/uploads/2026/12/ember-dice-oaken-d20-moving-1.webp" alt="The Oaken d20" width="190" /><br /><strong>Oaken</strong></td>
+<td align="center" valign="top" width="20%">"Coming Soon" &nbsp;</td>
+<td align="center" valign="top" width="20%">"Coming Soon" &nbsp;</td>
+<td align="center" valign="top" width="20%">"Coming Soon"&nbsp;</td>
+<td align="center" valign="top" width="20%">"Coming Soon" &nbsp;</td>
+</tr>
+</tbody>
 </table>
-
-### Secret sets
-
-There are two more sets, for things Ember keeps secret from players.
-
-<details>
-<summary>Show the secret sets (spoilers: these are for the GM)</summary>
-
+<h3>Ember Gods</h3>
+<p>&nbsp;</p>
 <table>
-  <tr>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/moving/abyss.webp" width="190" alt="The Abyss d20"><br>
-      <b>The Abyss</b><br>Something glowing behind dark tendrils
-    </td>
-    <td align="center" valign="top" width="25%">
-      <img src="docs/moving/sitheera.webp" width="190" alt="The Sitheera d20"><br>
-      <b>Sitheera</b><br>Eyes that open, look about and blink
-    </td>
-  </tr>
+<tbody>
+<tr>
+<td align="center" valign="top" width="20%"><img src="https://iainfielding.com/wp-content/uploads/2026/12/ember-dice-spectra-d20-moving.webp" alt="The Spectra d20" width="190" /><br /><strong>Spectra</strong></td>
+<td align="center" valign="top" width="20%"><img src="https://iainfielding.com/wp-content/uploads/2026/12/ember-dice-venave-d20-moving.webp" alt="The Ven'av&eacute; d20" width="190" /><br /><strong>Ven'av&eacute;</strong></td>
+<td align="center" valign="top" width="20%"><img src="https://iainfielding.com/wp-content/uploads/2026/12/ember-dice-lantyr-d20-moving.webp" alt="The Lantyr d20" width="190" /><br /><strong>Lantyr </strong></td>
+<td align="center" valign="top" width="20%"><img src="https://iainfielding.com/wp-content/uploads/2026/12/ember-dice-sockets-d20-moving-1.webp" alt="The Sockets d20" width="190" /><br /><strong>Sockets</strong></td>
+<td align="center" valign="top" width="20%">"Coming Soon"&nbsp;</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="20%"><img src="https://iainfielding.com/wp-content/uploads/2026/12/ember-dice-aythorn-d20-moving.webp" alt="The Aythorn d20" width="190" /><br /><strong>Aythorn</strong></td>
+<td align="center" valign="top" width="20%"><img src="https://iainfielding.com/wp-content/uploads/2026/12/ember-dice-nite-d20-moving.webp" alt="The Nite d20" width="190" /><br /><strong>Nite </strong></td>
+<td align="center" valign="top" width="20%"><img src="https://iainfielding.com/wp-content/uploads/2026/12/ember-dice-katu-d20-moving.webp" alt="The Katu d20" width="190" /><br /><strong>Katu </strong></td>
+<td align="center" valign="top" width="20%"><img src="https://iainfielding.com/wp-content/uploads/2026/12/ember-dice-steelsong-d20-moving.webp" alt="The Steelsong d20" width="190" /><br /><strong>Steelsong </strong></td>
+<td align="center" valign="top" width="20%"><img src="https://iainfielding.com/wp-content/uploads/2026/12/ember-dice-secret-2-moving.webp" alt="The Sitheera d20" width="190" /><br /><strong>Sitheera</strong></td>
+</tr>
+</tbody>
 </table>
-
-| Set | Heads |
-|---|---|
-| The Abyss | The Abyss |
-| Sitheera | Six eyes |
-
-Sitheera's dice follow the moon Cora, where she lives: more eyes open as it grows full, and the dark glows.
-
-Players can see both names in Dice So Nice's settings.
-
-</details>
-
-## Installing
-
-You need Foundry VTT v14 and Dice So Nice 7.0.0 or later. Ember itself is optional.
-
-1. Sign in to GitHub and download `module.zip` from the [latest release](https://github.com/IainFielding/Other-Ember-Dice/releases/latest).
-2. Unpack it into a folder called `sogrom-ember-dice`, in the `Data/modules` folder of your Foundry user data.
-3. Restart Foundry, then turn on **Sogrom's Ember Dice** and **Dice So Nice** in your world.
-
-To update, do the same with the newer `module.zip`. Foundry can't install or update the module from a link, as this repository is private.
 
 ## Choosing your dice
 
@@ -188,7 +92,7 @@ If dice slow your computer down, turn down the shadows and the other graphics in
 
 ## Ember's calendar
 
-In worlds with Ember's setting imported, 15 sets follow its calendar. Dice already on the table change as its clock moves on. One of them is a [secret set](#secret-sets), and these are the rest:
+In Ember worlds, 15 sets follow its calendar. Dice already on the table change as its clock moves on:
 
 | Set | Follows | What changes |
 |---|---|---|
@@ -207,89 +111,9 @@ In worlds with Ember's setting imported, 15 sets follow its calendar. Dice alrea
 
 The other sets don't change with the calendar. Without Ember's setting, none of them do.
 
-## Coins
-
-Flip a coin with `/roll 1dc`. It's gold in every set, with the set's own symbol engraved on heads and Foundry's logo on tails. A d2 has the set's own look, with a 1 on one side and Ember's swirl on the other, unless you've [changed it](#the-highest-side).
-
-| Set | Heads |
-|---|---|
-| Lantyr | Lantyr |
-| Luxarum | Luxarum |
-| Primordis | Primordis |
-| Signara | Signara |
-| Heart of Ember | The Heart |
-| Arcturian | Arcturian |
-| Cascilian | Cascilian |
-| Kithil | Kithil |
-| Lumek | Lumek |
-| Oaken | Oaken |
-| Ordani | Ordani |
-| Tayan | Tayan |
-| Waerd | Waerd |
-| Katu | A cloud cut by lightning |
-| Nite | A footprint of lava |
-| Spectra | Swirling motes |
-| Ven'avé | A star and threads |
-| Sockets | The soul |
-| Steelsong | A forge and hammer |
-| Aythorn | A flower of thorns |
-
-Ember has no pictures of its gods' symbols, but its pages describe them, so theirs are drawn from the descriptions.
-
 ## Hidden rolls
 
 Each set has its own ghost dice, with "?" on every side, so a hidden roll doesn't give its result away. Turn on **Show Ghost dice for hidden rolls** in Dice So Nice's settings.
-
-## Why each set looks the way it does
-
-Each set starts from Ember's paintings and what its pages say, and most of the cultures' colours sit close to the one Ember gives that culture. Where we made something up to fit, it's marked **Our own touch**.
-
-### Cosmos
-
-| Set | In Ember | On the dice |
-|---|---|---|
-| Lantyr | The sun, and a goddess: a vast, roiling ball of energy that people on Ember see as a gentle golden orb. She's painted in swirling strokes of yellow and orange | The same brushstrokes, flowing slowly like fire |
-| Luxarum | The Golden Realm, which looks like an eternal summer but is always at war. Its painting is all gold spires and hazy light, round a blazing core | Shafts of light with motes rising through them, in the painting's gold |
-| Primordis | A shadowed, untamed realm of old magic under crimson boughs. Its painting has a red glow in a dark violet gorge, below a red-leaved tree | Crimson shadow, with a soft glow like the realm's in the night sky. **Our own touch:** the tumbling petals, from that tree and the realm's tie to the Blooming |
-| Signara | An azure realm where nature's laws are different and visitors lose their bearings. Its painting has a great glowing pattern of blue lines in the dark | Glowing blue lines on indigo. **Our own touch:** the way they fold through each other, for a place where space doesn't behave |
-| Heart of Ember | The source of Lifeforce, the raw energy of creation, which keeps lava, water and power moving under the world. Its page describes a giant crimson crystal wrapped in red and gold energy, but it's painted as a violet and magenta galaxy with a burning middle | The painting's colours and stars, not the crystal, with glowing blobs for the Lifeforce. **Our own touch:** they move like a lava lamp |
-
-### Cultures
-
-| Set | In Ember | On the dice |
-|---|---|---|
-| Arcturian | Practical farming people of the Arctus Plateau, whose towns sell wheat and barley to Ordain. Their painting is a valley of golden fields and windmills | Ripe wheat that changes with the seasons. **Our own touch:** the wind and the seeds it carries, from the windmills |
-| Cascilian | A young seafaring republic, proud of its navy, that overthrew its mage kings and banned magic. Their painting has a white harbour over bright turquoise water | Sunlight rippling through that water, with brass-coloured edges |
-| Kithil | A people who worship the moons, live by night and wear glowing tattoos. Their painting is a dark, misty green valley of glowing pools | All six moons in their phases, over the valley's greens. The moons are pale so that they stay in keeping with it |
-| Lumek | Warriors of the rust-coloured Firelands, led by the fire goddess Lumé against endless attacks by the undead. Their painting is a fortress at sunset with fireballs falling on it | That siege: burnt-orange smoke, falling fireballs and bronze edges. Ragen stirs it up because it's the moon of fire |
-| Oaken | Hardened survivors in a deadly land of giant forests and ice. Their painting is a cold, blue-green wood below a frozen waterfall | Snow falling through dark pines in front of that frozen waterfall. **Our own touch:** a faint shimmer of northern lights at night, for a far, icy country |
-| Ordani | The people of the great port of Ordain, known for bold clothes in every colour. Their painting is a sunlit city of red roofs and domes | Silks in the city's red, with teal, saffron and violet among it, and gold hems. **Our own touch:** the lamplight that drifts over them at night |
-| Tayan | An industrial empire that runs on Aethyra, a dangerous alchemical liquid whose lamps bathe its cities in red-orange. Their painting has a pale fortress under a red, smoky sky | Brushed steel with red edges, and Aethyra glowing in the seams |
-| Waerd | Monster hunters who make armour and weapons from the hide, scales and bone of what they kill | Scaly hide with bone-coloured edges, in the teal that Ember gives the Waerd. **Our own touch:** the sheen that slides over it as if it still breathed |
-
-### Gods
-
-Ember's page for each god describes their symbol, and that's what is on the heads side of the coin.
-
-| Set | In Ember | On the dice |
-|---|---|---|
-| Katu | A short-tempered god of storms, with skin like a darkening sky and blue lightning crackling off him | Storm clouds and sudden blue lightning. **Our own touch:** more of it when Mayis, the Tempest Moon, is full |
-| Nite | A goddess of volcanoes and earthquakes who helps people recover from them. She looks like basalt threaded with white and grey, with hair and eyes like lava | Cracked basalt with pale threads through it, and lava moving in the gaps |
-| Spectra | The goddess of magic. Her symbol never looks quite the same twice, and swirling colours and constellations pulse on her black dress | Colours that keep drifting, with motes swirling through them |
-| Ven'avé | The goddess of fate and the stars, who sees the world as a weave of threads that come and go in flashes of light | Glittering threads over a night sky, with light running along them. **Our own touch:** they're gold, to stand out against the sky |
-| Sockets | The keeper of souls: stubborn, sarcastic and full of jokes, but kind underneath. He guides the dead to rebirth, and raised a city of pearly spires for them | Pale, pearly stone with souls passing over it. It's a calm, light set because to him death is a natural journey, not something to fear. A few of the souls carry an orange star, like the ones in his eyes |
-| Steelsong | The goddess of the forge, with skin like dark steel, molten hair and a voice like a hammer on an anvil | Hot, dark steel. Each hammer blow lands somewhere new, with a ring of heat and sparks |
-| Aythorn | A cheerful trickster who was once a Thornling, with petals for hair and a flower made of thorns as their symbol | Flowers with hooked, thorny petals, opening among vines. **Our own touch:** they follow the seasons |
-
-<details>
-<summary>Show the secret sets (spoilers: these are for the GM)</summary>
-
-| Set | In Ember | On the dice |
-|---|---|---|
-| The Abyss | What lies outside the cosmos, which it's dangerous even to know about. It's painted as dark tendrils wrapped round a sickly pink glow and a black hole | The same tendrils, with something glowing behind them. You never see what it is |
-| Sitheera | The Watcher, also called the Spider Goddess, who hides inside the moon Cora. Her symbol is six large green eyes in a black void | Green eyes that open in the dark, look about and blink. More of them open when Cora is full |
-
-</details>
 
 ## Credits
 
