@@ -1,7 +1,7 @@
 # Sogrom's Ember Dice
 <p>A collection of dice sets inspired by our adventures through Ember. More sets are planned, but each takes time to create, so this collection will continue to grow as our adventures unfold.</p>
 <p>Every set includes a d2, d4, d6, d8, d10, d12, d20, d100 and a coin.</p>
-<p>All of the dice sets have the Ember swirl in place of the highest number on every die.&nbsp; You can change that to the D&amp;D ampersand or the number if you prefer in the Dice so Nice settings.</p>
+<p>All of the dice sets have the Ember swirl in place of the highest number on every die.&nbsp; You can change that to the D&amp;D ampersand, Crucible's symbol or the number if you prefer in the Dice so Nice settings.</p>
 <p>&nbsp;</p>
 <h3>The Cosmos</h3>
 <p>&nbsp;</p>
@@ -38,9 +38,9 @@
 <tbody>
 <tr>
 <td align="center" valign="top" width="20%"><img src="https://iainfielding.com/wp-content/uploads/2026/12/ember-dice-oaken-d20-moving-1.webp" alt="The Oaken d20" width="190" /><br /><strong>Oaken</strong></td>
-<td align="center" valign="top" width="20%">"Coming Soon" &nbsp;</td>
-<td align="center" valign="top" width="20%">"Coming Soon" &nbsp;</td>
-<td align="center" valign="top" width="20%">"Coming Soon"&nbsp;</td>
+<td align="center" valign="top" width="20%"><img src="docs/moving/bejak.webp" alt="The Bejak d20" width="190" /><br /><strong>Bejak</strong></td>
+<td align="center" valign="top" width="20%"><img src="docs/moving/strider.webp" alt="The Strider d20" width="190" /><br /><strong>Strider</strong></td>
+<td align="center" valign="top" width="20%"><img src="docs/moving/rhivan.webp" alt="The Rhivan d20" width="190" /><br /><strong>Rhivan</strong></td>
 <td align="center" valign="top" width="20%">"Coming Soon" &nbsp;</td>
 </tr>
 </tbody>
@@ -68,7 +68,7 @@
 
 ## Choosing your dice
 
-Open Dice So Nice's settings and pick a set under **Ember Cosmos**, **Ember Cultures** or **Ember Gods**. Each player picks their own, for all their dice or for each type.
+Open Dice So Nice's settings and pick a set under **Ember Cosmos**, **Ember Cultures: Prominent**, **Ember Cultures: Regional** or **Ember Gods**. Each player picks their own, for all their dice or for each type.
 
 ## The highest side
 
@@ -76,6 +76,7 @@ Every die but the d4 has Ember's swirl in place of its highest number. To change
 
 - **Ember's symbol:** the swirl, as on the official dice.
 - **D&D dragon ampersand:** only in D&D worlds, as it comes from the D&D system.
+- **Crucible's symbol:** only in Crucible worlds, as it comes from the Crucible system.
 - **The number:** a plain 20 on the d20, 12 on the d12, and so on.
 
 Each player picks their own, and everyone sees it when they roll. Coin flips and hidden rolls stay as they are.
@@ -92,13 +93,15 @@ If dice slow your computer down, turn down the shadows and the other graphics in
 
 ## Ember's calendar
 
-In Ember worlds, 15 sets follow its calendar. Dice already on the table change as its clock moves on:
+In Ember worlds, 18 sets follow its calendar. Dice already on the table change as its clock moves on:
 
 | Set | Follows | What changes |
 |---|---|---|
 | Lantyr | Day and night | Blazes by day, burns low at night |
 | Cascilian | Day and night | Sunlight by day, moonlight at night |
 | Oaken | Day and night | Darker at night, with a faint shimmer of northern lights |
+| Strider | Day and night | Sunbeams by day, blue dusk and brighter lanterns at night |
+| Rhivan | Day and night | Brighter stars and northern lights at night, paler ones by day |
 | Ordani | Day and night | Bright silks by day, deeper ones under drifting lamplight at night |
 | Ven'avé | Day and night | More stars at night |
 | Luxarum, Primordis, Signara | How high the realm is | Richest while it's dominant: around the Gleaning, the Blooming and the Stilling |
@@ -107,6 +110,7 @@ In Ember worlds, 15 sets follow its calendar. Dice already on the table change a
 | Spectra | Orbis, the source of wild magic | Wilder colours |
 | Kithil | All six moons | Shows each in its phase |
 | Arcturian | The seasons | Shoots, tall grass, ripe wheat, harvest, snow |
+| Bejak | The seasons | Meadows in flower in the Blooming, snow by the Stilling |
 | Aythorn | The seasons | In full flower in the Blooming, buds by the Stilling |
 
 The other sets don't change with the calendar. Without Ember's setting, none of them do.

@@ -1,14 +1,53 @@
 Copyright (c) 2026 Iain Fielding. All rights reserved.
 
-This module is for personal use only and may not be shared or published.
+This repository is public so that you can look at it and install the module. It
+isn't open source.
 
-The dice in assets/dice use symbols and the heading font from the Ember module
-for Foundry Virtual Tabletop, and names from its setting. Ember (c) Foundry
-Gaming LLC. All rights in that material belong to Foundry Gaming LLC and its
-licensors.
+You may:
 
-Foundry Virtual Tabletop's logo, on the tails side of the coins, isn't included.
-It's read from the Foundry that's running, and belongs to Foundry Gaming LLC.
+- read the files in this repository on GitHub
+- download and install the module, unchanged, from this repository's releases or
+  through Foundry Virtual Tabletop, and use it in your own Foundry Virtual
+  Tabletop games, with your players
+
+Foundry Gaming LLC, which makes Foundry Virtual Tabletop, may also list, host,
+copy and distribute the module's releases, unchanged, through its website, its
+package listings and its software, and show the module's name, description and
+pictures there. This is free of charge, and isn't exclusive.
+
+Everyone else may not, without written permission from Iain Fielding:
+
+- copy or reuse any of it, including the code, models and pictures, in anything
+  else
+- share, publish, host or sell it, or any changed version of it
+- make other works from it
+
+Contributions aren't accepted, including pull requests.
+
+This doesn't limit what GitHub's Terms of Service let its users do on GitHub, or
+rights that the law gives you. It also doesn't cover the parts below that belong
+to others, which are under their owners' terms.
+
+The module is provided as it is, without warranty of any kind. As far as the law
+allows, Iain Fielding isn't liable for any harm that comes from using it.
+
+Ember's swirl, on the highest side of the dice, is used with the permission of
+Foundry Gaming LLC, for non-commercial use in a free module. That permission is
+for this module only, and isn't passed on to you.
+
+The coins of the cosmos and culture sets, other than the Bejak, Strider and
+Rhivan, have symbols from the Ember module for Foundry Virtual Tabletop, and the
+numbers are in the font of its headings. The font itself isn't included. The
+sets' names are from Ember's setting. Ember (c) Foundry Gaming LLC. All rights
+in that material belong to Foundry Gaming LLC and its licensors.
+
+The D&D dragon ampersand and the Crucible system's symbol aren't included.
+They're read from the D&D or Crucible system that's installed in Foundry, while
+Foundry is running, and belong to their owners.
+
+Foundry Virtual Tabletop's logo, on the tails side of the coins, isn't included
+either. It's read from the Foundry that's running, and belongs to Foundry Gaming
+LLC.
 
 This module is not affiliated with, endorsed or sponsored by Foundry Gaming LLC
 or The Rollsmith, who made the official Ember Lunar Dice. Nothing from those

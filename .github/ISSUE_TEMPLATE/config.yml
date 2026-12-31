@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/IainFielding/Other-Ember-Dice#readme
+    about: Installing, choosing your dice and the settings. Check here before filing an issue.

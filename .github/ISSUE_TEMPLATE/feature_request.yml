@@ -1,0 +1,44 @@
+name: Feature request
+description: Suggest a new set, an option or an improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas for **Sogrom's Ember Dice** are welcome. Please describe them in words: code, models and artwork from others can't be accepted.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What's it about?
+      options:
+        - A new set of dice
+        - A change to a set
+        - A setting
+        - Working with another module or game system
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: For a new set, say what it's based on and how you imagine it looking and moving.
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help?
+      description: What it would add to your game, or what's hard to do today.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmations
+      options:
+        - label: I searched the existing issues, and this hasn't been suggested yet.
+          required: true

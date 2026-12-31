@@ -1,15 +1,17 @@
-/** What the module adds to Dice So Nice: 22 dice sets for the world of Ember, each with a model of every die. */
+/** What the module adds to Dice So Nice: 25 dice sets for the world of Ember, each with a model of every die. */
 
 export const MODULE_ID = "sogrom-ember-dice";
 
 /**
- * The sets, by their heading in Dice So Nice's settings. Each is a folder under `assets/dice`. Ember's six moons aren't here, as
- * Ember Lunar Dice has those, under "Ember".
+ * The sets, by their heading in Dice So Nice's settings, as they are in the README. Dice So Nice sorts the headings by name, and the
+ * sets under each, so the headings' names in `lang` are what keeps them in this order. Each set is a folder under `assets/dice`.
+ * Ember's six moons aren't here, as Ember Lunar Dice has those, under "Ember".
  */
 export const GROUPS = {
-  Cosmos: ["lantyr", "luxarum", "primordis", "signara", "heart", "abyss"],
-  Cultures: ["arcturian", "cascilian", "kithil", "lumek", "oaken", "ordani", "tayan", "waerd"],
-  Gods: ["katu", "nite", "spectra", "venave", "sockets", "steelsong", "aythorn", "sitheera"]
+  Cosmos: ["heart", "abyss", "luxarum", "primordis", "signara"],
+  ProminentCultures: ["ordani", "arcturian", "cascilian", "lumek", "kithil", "waerd", "tayan"],
+  RegionalCultures: ["oaken", "bejak", "strider", "rhivan"],
+  Gods: ["spectra", "venave", "lantyr", "sockets", "aythorn", "nite", "katu", "steelsong", "sitheera"]
 };
 
 /** Every set. */
