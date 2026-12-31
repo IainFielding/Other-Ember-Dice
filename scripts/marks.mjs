@@ -3,14 +3,14 @@
  * pictures is painted again the first time a player's dice need it, from a picture of the side with nothing on it. Each player
  * picks their own, in Dice So Nice's settings, so the model's own pictures are left as they are.
  *
- * The D&D ampersand is read from the player's own dnd5e system, and never kept here: its license only allows it for running that
- * system in Foundry.
+ * The D&D ampersand and Crucible's symbol are read from the player's own copy of the system, and never kept here: their licenses only
+ * allow them for running that system in Foundry.
  */
 
 import { MODULE_ID, SETS, modelFile, systemId } from "./dice.mjs";
 
 /** The choices, by their key in the setting. */
-export const MARKS = ["ember", "dnd", "number"];
+export const MARKS = ["ember", "dnd", "crucible", "number"];
 
 /** What the models have already. */
 export const DEFAULT = MARKS[0];
@@ -18,14 +18,17 @@ export const DEFAULT = MARKS[0];
 /** The dice with a mark. The d4 has its numbers at the corners, and the coin of a coin flip has pictures. */
 export const MARKED = ["d2", "d6", "d8", "d10", "d100", "d12", "d20"];
 
-const AMPERSAND = "systems/dnd5e/ui/official/ampersand-gold.svg";
-// It has no ring round it like Ember's swirl, so on the d20's small triangles it has room to be bigger
-const BIGGER = { d20: 1.2 };
+// The marks that are a game system's own, only for worlds that use it. Neither has a ring round it like Ember's swirl, so on the d20's
+// small triangles there's room to be bigger. Crucible's has loose sparks round it, which would only look like dirt
+const SYSTEMS = {
+  dnd: { system: "dnd5e", file: "systems/dnd5e/ui/official/ampersand-gold.svg", bigger: { d20: 1.2 } },
+  crucible: { system: "crucible", file: "systems/crucible/ui/crucible-icon.webp", bigger: { d20: 1.12 }, sparks: true }
+};
 const FOLDER = `modules/${MODULE_ID}/assets/dice`;
 
-/** The choices this world has: the ampersand is only for D&D. */
+/** The choices this world has: a game system's own mark is only for its worlds. */
 export function marksFor(system) {
-  return MARKS.filter(mark => (mark !== "dnd") || (system === "dnd5e"));
+  return MARKS.filter(mark => !SYSTEMS[mark] || (SYSTEMS[mark].system === system));
 }
 
 /** The picture of a die's highest side with nothing on it. */
@@ -197,6 +200,49 @@ export function extent(image) {
   return { x: x / size, y: y / size, reach: reach / size };
 }
 
+/**
+ * Leave only the big pieces of a shape.
+ * @param {Float32Array} shape   A square, `size` across. Anything over a half is part of it.
+ * @param {number} size
+ * @param {number} least         How big a piece has to be to stay, in pixels.
+ * @returns {Uint8Array}         1 where it stays.
+ */
+export function bigPieces(shape, size, least) {
+  const seen = new Uint8Array(shape.length);
+  const kept = new Uint8Array(shape.length);
+  for ( let start = 0; start < shape.length; start++ ) {
+    if ( seen[start] || (shape[start] <= 0.5) ) continue;
+    const piece = [start];
+    seen[start] = 1;
+    // It grows as it's gone through
+    for ( const i of piece ) {
+      const x = i % size;
+      for ( const [next, inside] of [[i - 1, x > 0], [i + 1, x < size - 1], [i - size, i >= size], [i + size, i < shape.length - size]] ) {
+        if ( !inside || seen[next] || (shape[next] <= 0.5) ) continue;
+        seen[next] = 1;
+        piece.push(next);
+      }
+    }
+    if ( piece.length >= least ) for ( const i of piece ) kept[i] = 1;
+  }
+  return kept;
+}
+
+/** A see-through picture without the specks round it, as a canvas. */
+function withoutSparks(image) {
+  const size = 512;
+  const canvas = new OffscreenCanvas(size, size);
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  context.drawImage(image, 0, 0, size, size);
+  const pixels = context.getImageData(0, 0, size, size);
+  const kept = bigPieces(Float32Array.from({ length: size * size }, (_, i) => pixels.data[(i * 4) + 3] / 255), size, size);
+  // What's beside a piece is its soft edge, so that stays too
+  const near = i => [i, i - 1, i + 1, i - size, i + size].some(n => kept[n]);
+  for ( let i = 0; i < kept.length; i++ ) if ( !near(i) ) pixels.data[(i * 4) + 3] = 0;
+  context.putImageData(pixels, 0, 0);
+  return canvas;
+}
+
 /* ---- Using them ---- */
 
 /**
@@ -238,18 +284,19 @@ export function useMarks(factory, marks, localize) {
     if ( !response.ok ) throw new Error(`marks.json: ${response.status}`);
     return response.json();
   });
-  const ampersand = once(async () => {
-    const image = await loadImage(AMPERSAND);
+  const symbols = Object.fromEntries(Object.entries(SYSTEMS).map(([mark, { file, sparks }]) => [mark, once(async () => {
+    const whole = await loadImage(file);
+    const image = sparks ? withoutSparks(whole) : whole;
     return { image, ...extent(image) };
-  });
+  })]));
 
   const inkFor = async (mark, type, { cell, middle, across }) => {
     if ( mark === "number" ) {
       const image = await loadImage(numberFile(type));
       return drawn(cell, 0, context => context.drawImage(image, 0, 0));
     }
-    const { image, x, y, reach } = await ampersand();
-    const wide = across / 2 / reach * (BIGGER[type] ?? 1);
+    const { image, x, y, reach } = await symbols[mark]();
+    const wide = across / 2 / reach * (SYSTEMS[mark].bigger[type] ?? 1);
     return drawn(cell, 3, context => context.drawImage(image, middle[0] + 0.5 - (x * wide), middle[1] + 0.5 - (y * wide),
       wide, wide * image.height / image.width));
   };

@@ -47,6 +47,9 @@ export const SKY = {
   kithil: () => 1,                // They worship the moons, so theirs are the real ones: see `emberMoons`
   lumek: moon("ragen"),           // The moon they're bound to
   oaken: night,
+  bejak: flowers,                 // Nomads who follow the seasons
+  strider: day,                   // Sunbeams by day, and lanterns by night
+  rhivan: night,                  // The stars and northern lights are brightest then
   ordani: night,
   katu: moon("mayis"),            // The Tempest Moon
   spectra: moon("orbis"),         // The source of wild magic

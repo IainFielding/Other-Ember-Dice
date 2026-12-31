@@ -1,4 +1,5 @@
 import { systemId } from "./dice.mjs";
+import { SIDES } from "./sides.mjs";
 import { MOONS, skyUniforms } from "./sky.mjs";
 
 /** A colour as 0 to 255, turned into the linear light that shaders work in. */
@@ -243,6 +244,174 @@ export const ANIMATED = {
     view = mix(view, ${rgb(240, 248, 252)}, clamp(white, 0.0, 1.0) * (1.0 - (0.25 * night)));
     diffuseColor.rgb = mix(diffuseColor.rgb, view, emberRoom);
     totalEmissiveRadiance += view * 0.05 * emberRoom;`,
+  bejak: /* glsl */`
+    // The open plains they cross with the seasons, with the wind in the grass, below snowy mountains
+    vec2 at = vec2(dot(emberSpot, emberAlong), dot(emberSpot, emberUp)) / emberReach;
+    vec3 own = emberHash(floor((emberFacing * 9.0) + 0.5) + 60.0) * 90.0;
+    float cold = max(-emberSky, 0.0), bloom = max(emberSky, 0.0), edge = max(emberPixel / emberReach, 0.012);
+    vec3 cloud = emberNoise(vec3((at.x * 1.1) - (emberTime * 0.06), at.y * 2.2, own.x)) + (0.4 * emberNoise(vec3((at.x * 3.0) - (emberTime * 0.10), at.y * 5.5, own.y)));
+    vec3 view = mix(${rgb(26, 78, 132)}, ${rgb(112, 166, 196)}, smoothstep(1.5, 0.0, at.y));
+    view = mix(view, ${rgb(214, 226, 230)}, smoothstep(0.66, 1.05, cloud.x) * 0.8);
+    // Two ranges of mountains, the nearer one lower and darker. The sun's on one side of each ridge
+    for ( float row = 0.0; row < 2.0; row++ ) {
+      float along = (at.x * (1.15 + (row * 0.5))) + own[int(row)];
+      vec3 big = abs((2.0 * emberNoise(vec3(along, row * 7.0, 2.5))) - 1.0), small = abs((2.0 * emberNoise(vec3(along * 3.1, row * 7.0, 5.5))) - 1.0);
+      float peak = 0.98 - (row * 0.46) - (big.x * (0.75 - (row * 0.25))) - (small.x * 0.16), under = peak - at.y;
+      // Ridges that run down from the tops, leaning one way and the other
+      vec3 crag = emberNoise(vec3((along * 4.0) + (under * 1.6), (along * 2.0) - (under * 2.4), 11.5 + row));
+      float sun = smoothstep(0.42, 0.58, crag.x + (0.35 * (crag.y - 0.5)));
+      vec3 rock = mix(${rgb(44, 66, 96)}, ${rgb(116, 138, 152)}, sun);
+      float snow = smoothstep(0.05, -0.05, under - (0.17 - (row * 0.09)) - ((crag.z - 0.5) * 0.50) - (0.5 * cold));
+      rock = mix(rock, mix(${rgb(128, 158, 194)}, ${rgb(228, 238, 244)}, sun), snow);
+      // Haze at their feet
+      rock = mix(rock, ${rgb(142, 178, 190)}, smoothstep(0.55, -0.12, at.y) * (0.75 - (row * 0.25)));
+      view = mix(view, rock, smoothstep(-edge, edge, under));
+    }
+    // The plains, which get finer towards the horizon
+    float deep = -0.02 + (0.035 * sin((at.x * 1.7) + own.x)) - at.y, far = 1.0 / (max(deep, 0.0) + 0.16);
+    vec2 ground = vec2(at.x * far, far * 1.6);
+    float swell = emberNoise(vec3(ground * vec2(0.55, 1.1), own.y)).x;
+    // Gusts that cross it, and the shadows of the clouds
+    vec3 wind = emberNoise(vec3((ground.x * 0.9) - (emberTime * 0.55), (ground.y * 1.5) + (emberTime * 0.12), own.z));
+    float gust = smoothstep(0.42, 0.92, wind.x + (0.25 * (wind.y - 0.5))), shadow = smoothstep(0.35, 0.80, emberNoise(vec3((ground.x * 0.4) - (emberTime * 0.10), ground.y * 0.5, own.x + 30.0)).x);
+    float blade = emberNoise(vec3((at.x * 26.0) + (gust * 1.4), (at.y * 6.0) + (at.x * 3.0), own.z)).x;
+    float close = smoothstep(0.0, 0.9, deep);
+    vec3 grass = mix(${rgb(134, 172, 118)}, mix(${rgb(44, 96, 42)}, ${rgb(92, 142, 66)}, swell), smoothstep(0.0, 0.45, deep));
+    grass *= mix(1.0, mix(0.62, 1.30, blade), 0.25 + (0.6 * close)) * (1.0 - (0.34 * shadow));
+    grass = mix(grass, ${rgb(190, 212, 130)}, gust * mix(0.35, 0.75, blade));
+    vec3 drift = mix(${rgb(140, 168, 196)}, ${rgb(232, 240, 246)}, (swell * 0.7) + (gust * 0.5)) * mix(1.0, mix(0.9, 1.05, blade), close) * (1.0 - (0.18 * shadow));
+    grass = mix(grass, drift, smoothstep(0.0, 0.7, cold + ((swell - 0.5) * 0.5 * step(0.001, cold))));
+    // White flowers, as in the painting. The Blooming brings more
+    vec2 bed = vec2((at.x * far * 4.2) + (gust * 0.10), far * 6.0);
+    vec3 seed = emberHash(vec3(floor(bed), own.y + 30.0));
+    vec2 off = (fract(bed) - 0.3 - (seed.xy * 0.4)) / vec2(1.0, 1.1);
+    float flower = (1.0 - smoothstep(0.09, 0.20, length(off))) * step(0.80 - (0.45 * bloom) + (0.25 * cold), seed.z) * smoothstep(0.12, 0.35, deep);
+    grass = mix(grass, ${rgb(250, 248, 232)}, flower * 0.9);
+    view = mix(view, grass, smoothstep(-edge, edge, deep));
+    diffuseColor.rgb = mix(diffuseColor.rgb, view, emberRoom);
+    totalEmissiveRadiance += view * 0.05 * emberRoom;`,
+  strider: /* glsl */`
+    // Sunlight falling between the giant trees of their forest, with leaves drifting down
+    vec2 at = vec2(dot(emberSpot, emberAlong), dot(emberSpot, emberUp)) / emberReach;
+    vec3 own = emberHash(floor((emberFacing * 9.0) + 0.5) + 80.0) * 90.0;
+    float night = max(-emberSky, 0.0), day = max(emberSky, 0.0), edge = max(emberPixel / emberReach, 0.012);
+    // Shafts of light, which lean a little and come and go
+    float lean = at.x + (at.y * 0.32);
+    vec3 ray = emberNoise(vec3(lean * 2.6, emberTime * 0.12, own.x));
+    float beam = smoothstep(0.42, 0.85, ray.x + (0.22 * (emberNoise(vec3(lean * 8.0, emberTime * 0.16, own.y)).x - 0.5))) * smoothstep(-1.15, 0.5, at.y);
+    vec3 sun = mix(${rgb(196, 236, 170)}, ${rgb(96, 142, 190)}, night), haze = mix(${rgb(74, 146, 134)}, ${rgb(30, 62, 88)}, night);
+    vec3 view = mix(haze * 0.55, haze * 1.25, smoothstep(-1.0, 0.9, at.y));
+    view += sun * beam * 0.30 * (1.0 + (0.35 * day));
+    // Three rows of trunks, each nearer and darker, that spread at their roots and towards their boughs
+    for ( float row = 0.0; row < 3.0; row++ ) {
+      float gap = 0.62 + (row * 0.42), place = (at.x / gap) + (own[int(row)] * 1.7) + (row * 0.37), tree = floor(place);
+      vec3 which = emberHash(vec3(tree, row, own.z) + 9.0);
+      float across = (place - tree - 0.5 - ((which.x - 0.5) * 0.36)) * gap;
+      float bark = emberNoise(vec3(across * 15.0 / gap, (at.y * 1.3) + (which.z * 40.0), row + 3.5)).x;
+      float wide = gap * mix(0.13, 0.21, which.y) * (1.0 + (1.3 * exp(-(at.y + 1.05) * 3.2)) + (0.7 * exp((at.y - 1.25) * 2.2)));
+      wide += (bark - 0.5) * 0.05;
+      float trunk = 1.0 - smoothstep(-edge, edge, abs(across) - wide);
+      // Rounded, with the light catching one side
+      float round = clamp(across / max(wide, 0.01), -1.0, 1.0);
+      vec3 wood = mix(${rgb(44, 88, 80)}, ${rgb(8, 24, 24)}, sqrt(row / 2.0)) * mix(0.70, 1.35, bark);
+      wood += mix(${rgb(120, 156, 84)}, ${rgb(52, 84, 122)}, night) * smoothstep(0.25, 0.95, round) * (0.42 - (row * 0.08)) * mix(0.5, 1.2, bark);
+      view = mix(view, wood, trunk);
+      // The light and mist between the rows
+      view += sun * beam * (0.16 - (row * 0.05)) * (1.0 + (0.35 * day));
+      view = mix(view, haze * 0.7, smoothstep(0.0, -1.1, at.y) * (0.30 - (row * 0.13)));
+    }
+    // The canopy above and ferns below, in clumps, brightest where the sun comes through
+    // The noise is tilted, or its grid would show
+    vec3 clump = emberNoise((EMBER_TILT * vec3(at * 3.6, 0.0)) + own.x);
+    vec3 leafy = emberNoise((EMBER_TILT * vec3((at * 15.0) + (0.2 * sin((emberTime * 0.7) + (clump.z * 9.0))), 0.0)) + own.y);
+    leafy = (leafy + (0.8 * emberNoise((EMBER_TILT * vec3(at.yx * 31.0, 4.0)) + own.z))) / 1.8;
+    float crown = smoothstep(-0.05, 0.05, (at.y - 0.92) + ((clump.x - 0.5) * 0.75) + ((leafy.x - 0.5) * 0.50));
+    float fern = smoothstep(-0.05, 0.05, (-0.80 - at.y) + ((clump.y - 0.5) * 0.55) + ((leafy.y - 0.5) * 0.50));
+    float dapple = smoothstep(0.34, 0.72, leafy.z + (0.3 * (clump.z - 0.5))) * (0.30 + (0.9 * smoothstep(0.35, 0.75, ray.x)));
+    vec3 green = mix(${rgb(14, 48, 34)}, mix(${rgb(142, 184, 66)}, ${rgb(44, 84, 104)}, night), dapple * (0.85 + (0.3 * day)));
+    view = mix(view, green, crown);
+    view = mix(view, green * 0.7, fern);
+    // Leaves that tumble as they fall
+    vec2 fall = (at + vec2((sin((emberTime * 0.6) + (at.y * 2.0)) * 0.08) - (emberTime * 0.03), emberTime * 0.11)) / 0.42;
+    vec3 leaf = emberHash(vec3(floor(fall), own.z + 20.0));
+    vec2 off = emberTurn(fract(fall) - 0.3 - (leaf.xy * 0.4), (leaf.z * 6.2832) + (emberTime * (leaf.x - 0.5) * 2.2));
+    off.y /= 0.35 + (0.55 * abs(sin((emberTime * 0.9) + (leaf.y * 9.0))));
+    float blown = (1.0 - smoothstep(0.75, 1.0, (abs(off.y) / 0.075) + ((off.x * off.x) / 0.0225))) * step(0.58, leaf.z);
+    view = mix(view, mix(mix(${rgb(176, 208, 78)}, ${rgb(222, 164, 58)}, step(0.5, leaf.y)), ${rgb(92, 128, 132)}, night * 0.75), blown);
+    // Lantern light among the trees, as in the painting. It's brighter by night
+    vec2 bed = (at / 0.36) + own.xy;
+    vec3 lamp = emberHash(vec3(floor(bed), 50.0));
+    float away = length(fract(bed) - 0.3 - (lamp.xy * 0.4)), lit = step(0.80 - (0.14 * night), lamp.z) * smoothstep(0.35, -0.25, at.y) * (0.75 + (0.25 * sin((emberTime * 1.3) + (lamp.x * 40.0))));
+    float spark = (1.0 - smoothstep(0.045, 0.11, away)) * lit, aura = pow(clamp(1.0 - (away / 0.30), 0.0, 1.0), 2.0) * lit;
+    view += ${rgb(255, 128, 40)} * aura * (0.22 + (0.35 * night));
+    view = mix(view, ${rgb(255, 206, 116)}, spark);
+    diffuseColor.rgb = mix(diffuseColor.rgb, view, emberRoom);
+    totalEmissiveRadiance += ((view * 0.05) + (sun * beam * 0.06) + (${rgb(255, 140, 50)} * ((spark * 0.5) + (aura * 0.2)) * (0.6 + (0.6 * night)))) * emberRoom;`,
+  rhivan: /* glsl */`
+    // Northern lights and the Sea of Stars, over leaning cliffs and ice at the edge of the world
+    vec2 at = vec2(dot(emberSpot, emberAlong), dot(emberSpot, emberUp)) / emberReach;
+    vec3 own = emberHash(floor((emberFacing * 9.0) + 0.5) + 100.0) * 90.0;
+    float night = max(emberSky, 0.0), day = max(-emberSky, 0.0), edge = max(emberPixel / emberReach, 0.012);
+    // The ice is a mirror, so below its shore this is the sky again, upside down and rippled
+    float shore = -0.50 + (0.03 * sin((at.x * 2.3) + own.x)), under = smoothstep(edge, -edge, at.y - shore);
+    vec2 sky = vec2(at.x, abs(at.y - shore) * mix(1.0, 1.9, under));
+    sky.x += under * 0.10 * (emberNoise(vec3(at.x * 2.0, at.y * 16.0, own.y)).x - 0.5);
+    vec3 view = mix(mix(${rgb(16, 58, 150)}, ${rgb(10, 12, 74)}, smoothstep(0.0, 1.5, sky.y)), ${rgb(40, 96, 176)}, 0.30 * day);
+    // Stars, in two sizes, that twinkle
+    float stars = 0.0;
+    for ( float layer = 0.0; layer < 2.0; layer++ ) {
+      vec2 grid = (emberTurn(sky, 0.5 + layer) / (0.30 - (layer * 0.13))) + own.xy;
+      vec3 star = emberHash(vec3(floor(grid), 20.0 + layer));
+      float away = length(fract(grid) - 0.25 - (star.xy * 0.5)), twinkle = 0.7 + (0.3 * sin((emberTime * (1.0 + star.x)) + (star.y * 40.0)));
+      stars += (1.0 - smoothstep(0.02, 0.095, away)) * step(0.62 - (0.12 * night) + (0.25 * day), star.z) * twinkle * (1.0 - (layer * 0.35));
+    }
+    view += ${rgb(214, 230, 255)} * stars * (1.0 - (0.7 * under));
+    // Curtains of light: each has a bright, wavering foot and fades upwards in fine rays
+    vec3 lights = vec3(0.0);
+    for ( float fold = 0.0; fold < 2.0; fold++ ) {
+      vec3 sway = emberNoise(vec3((sky.x * 0.9) + (emberTime * 0.05), (emberTime * 0.07) + (fold * 9.0), own.z)) - 0.5;
+      float foot = 0.36 + (fold * 0.52) + (sway.x * 0.95) + (0.10 * sin((sky.x * 5.0) + (emberTime * 0.35) + (fold * 2.0) + own.x)), high = sky.y - foot;
+      float ray = emberNoise(vec3((sky.x * 9.0) + (sway.y * 5.0) + (emberTime * 0.10), (emberTime * 0.22) + (fold * 5.0), own.y)).x;
+      ray = mix(ray, emberNoise(vec3((sky.x * 24.0) + (sway.y * 9.0), emberTime * 0.3, own.x + fold)).y, 0.35);
+      float curtain = smoothstep(-0.07, 0.05, high) * exp(-max(high, 0.0) * mix(4.2, 1.3, ray)) * mix(0.45, 1.25, ray);
+      vec3 hue = mix(${rgb(36, 226, 146)}, ${rgb(30, 170, 230)}, smoothstep(0.05, 0.40, high));
+      hue = mix(hue, ${rgb(214, 60, 224)}, smoothstep(0.22, 0.75, high + (0.7 * sway.z) + (fold * 0.18)));
+      lights += hue * curtain * (0.85 - (fold * 0.15));
+    }
+    lights *= (0.66 + (0.34 * night) - (0.34 * day)) * (1.0 - (0.40 * under));
+    view += lights;
+    // Cliffs that all lean out over the edge, the far ones paler. The ice has their reflection too
+    for ( float row = 0.0; row < 2.0; row++ ) {
+      float lean = at.x - (sky.y * (0.75 - (row * 0.15))), place = (lean * (0.80 + (row * 0.25))) + own[int(row)];
+      float slab = floor(place), part = place - slab;
+      vec3 which = emberHash(vec3(slab, row, 31.0));
+      // Each slab rises slowly to a point, then falls away
+      float point = 0.66 + (0.22 * which.y), top = mix(part / point, (1.0 - part) / (1.0 - point), step(point, part));
+      float tall = (0.05 + ((0.62 - (row * 0.24)) * mix(0.35, 1.0, which.x) * top)) + (0.10 * (emberNoise(vec3(place * 7.0, row, 4.5)).x - 0.5));
+      float rock = smoothstep(-edge, edge, tall - sky.y);
+      // Snow and the lights catch their upper sides
+      float strata = emberNoise(vec3(place * 3.0, (sky.y * 15.0) - (at.x * 5.0), row + 8.5)).x;
+      vec3 stone = mix(${rgb(30, 54, 112)}, ${rgb(9, 14, 42)}, row) * mix(0.6, 1.5, strata);
+      stone += mix(${rgb(66, 130, 190)}, ${rgb(150, 186, 222)}, day) * smoothstep(0.13, 0.0, tall - sky.y) * (0.55 - (row * 0.15)) * step(part, point);
+      view = mix(view, stone, rock * (1.0 - (0.35 * under)));
+      lights *= 1.0 - rock;
+      stars *= 1.0 - rock;
+    }
+    // The ice: dark blue glass with pale cracks and a bright shore
+    float crack = abs(emberNoise(vec3(at.x * 2.6, at.y * 7.0, own.z + 3.0)).x - 0.5);
+    view = mix(view, view + ${rgb(40, 92, 160)}, under * 0.45);
+    view += ${rgb(120, 190, 235)} * under * (1.0 - smoothstep(0.0, 0.03, crack)) * 0.20;
+    view += ${rgb(130, 200, 240)} * (1.0 - smoothstep(0.0, 0.045, abs(at.y - shore))) * 0.40;
+    // Snow that drifts up rather than down, as there's so little to hold it here
+    float white = 0.0;
+    for ( float layer = 0.0; layer < 2.0; layer++ ) {
+      vec2 rise = vec2(at.x + (sin((emberTime * 0.4) + (at.y * 1.7) + layer) * 0.08), at.y - (emberTime * (0.07 - (layer * 0.025)))) / (0.40 - (layer * 0.14));
+      vec3 flake = emberHash(vec3(floor(rise), 60.0 + layer + own.y));
+      white += (1.0 - smoothstep(0.03, 0.11, length(fract(rise) - 0.25 - (flake.xy * 0.5)))) * step(0.78, flake.z) * (0.75 - (layer * 0.3));
+    }
+    view = mix(view, ${rgb(226, 240, 255)}, clamp(white, 0.0, 1.0));
+    diffuseColor.rgb = mix(diffuseColor.rgb, view, emberRoom);
+    totalEmissiveRadiance += ((view * 0.05) + (lights * 0.22) + (vec3(0.25) * stars * (1.0 - under))) * emberRoom;`,
   ordani: /* glsl */`
     // Silks in every colour among the city's red
     vec3 bend = emberBend((emberSpot / 60.0) + (vec3(0.3, -0.4, 0.35) * emberTime * 0.06)) - 0.5;
@@ -565,12 +734,33 @@ const GLOW_ONLY = `if ( globalBloom > 0.5 ) {
       return;
     }`;
 
-// Every side's part of the pictures is the same way up as its number, so how those run over the die says which way that is
+// Which way is up on a side is the same all over it, so each corner of the model looks its side up
+const MOST_SIDES = 20;
+const LOOK_UP = /* glsl */`
+    float emberNearest = -2.0;
+    for ( int i = 0; i < ${MOST_SIDES}; i++ ) {
+      float near = dot(normal, emberSides[i * 2]);
+      if ( near > emberNearest ) { emberNearest = near; emberTop = emberSides[(i * 2) + 1]; }
+    }`;
+
 const UPRIGHT = /* glsl */`
-    vec2 emberAcross = dFdx(vMapUv * 7.0), emberDown = dFdy(vMapUv * 7.0);
-    emberUp = ((dFdx(emberSpot) * emberDown.x) - (dFdy(emberSpot) * emberAcross.x)) * sign((emberAcross.x * emberDown.y) - (emberAcross.y * emberDown.x));
-    emberUp = normalize(emberUp - (emberFacing * dot(emberUp, emberFacing)));
+    emberUp = emberTop;
+    // Dice So Nice turns the d2, so work its out from how the picture runs over it. That goes wrong between the parts that a
+    // side is made of, but it's always along one of the model's own axes, so take the nearest
+    if ( emberReach > 80.0 ) {
+      vec2 emberAcross = dFdx(vMapUv * 7.0), emberDown = dFdy(vMapUv * 7.0);
+      emberUp = ((dFdx(emberSpot) * emberDown.x) - (dFdy(emberSpot) * emberAcross.x)) * sign((emberAcross.x * emberDown.y) - (emberAcross.y * emberDown.x));
+      emberUp = normalize(emberUp - (emberFacing * dot(emberUp, emberFacing)));
+      vec3 emberMost = abs(emberUp);
+      emberUp = sign(emberUp) * step(max(emberMost.x, max(emberMost.y, emberMost.z)), emberMost);
+    }
     emberAlong = cross(emberUp, emberFacing);`;
+
+/** The sides of a die for `LOOK_UP`: which way each faces, then its up. Every die's list is as long, as they share a shader. */
+const sidesFor = die => {
+  const sides = (SIDES[die] ?? SIDES.d20).flat(2);
+  return [...sides, ...Array(MOST_SIDES * 6 - sides.length).fill(0)];
+};
 
 /** How far the middle of each die's sides is from their edges, from tools/dice/shapes.py. */
 export const REACH = { d2: 90, d4: 56.6, d6: 52, d8: 40.8, d10: 29.2, d12: 44.2, d20: 30.4, d100: 29.2, df: 52 };
@@ -600,16 +790,18 @@ export function addMovement(shader, set, time, moving, die = "d20") {
   shader.uniforms.emberTime = moving ? time : { value: 0 };
   Object.assign(shader.uniforms, skyUniforms(set));
   shader.uniforms.emberReach = { value: REACH[die] ?? REACH.d20 };
-  shader.vertexShader = `varying vec3 emberSpot;\n${shader.vertexShader}`
-    .replace("#include <begin_vertex>", "#include <begin_vertex>\nemberSpot = position;");
+  const stands = upright(set);
+  if ( stands ) shader.uniforms.emberSides = { value: sidesFor(die) };
+  shader.vertexShader = `varying vec3 emberSpot;\n${stands ? `varying vec3 emberTop;\nuniform vec3 emberSides[${MOST_SIDES * 2}];\n` : ""}${shader.vertexShader}`
+    .replace("#include <begin_vertex>", `#include <begin_vertex>\nemberSpot = position;${stands ? LOOK_UP : ""}`);
   // The picture's alpha isn't how see-through it is, so put that back for when Dice So Nice fades the dice out
-  shader.fragmentShader = `uniform float emberTime;\nuniform float emberSky;\nuniform float emberReach;\nuniform float emberMoons[${MOONS.length}];\nvarying vec3 emberSpot;\n${NOISE}\n${shader.fragmentShader}`
+  shader.fragmentShader = `uniform float emberTime;\nuniform float emberSky;\nuniform float emberReach;\nuniform float emberMoons[${MOONS.length}];\nvarying vec3 emberSpot;\n${stands ? "varying vec3 emberTop;\n" : ""}${NOISE}\n${shader.fragmentShader}`
     .replace("#include <map_fragment>", `#include <map_fragment>
     float emberRoom = clamp((sampledDiffuseColor.a - 0.1) / 0.9, 0.0, 1.0);
     diffuseColor.a = opacity;
     emberFacing = normalize(cross(dFdx(emberSpot), dFdy(emberSpot)));
     emberPixel = max(length(fwidth(emberSpot)), 0.0001);
-    ${upright(set) ? UPRIGHT : ""}
+    ${stands ? UPRIGHT : ""}
     ${COMPARES.test(ANIMATED[set]) ? "" : "if ( emberRoom > 0.0 ) "}{ ${ANIMATED[set]} }
     ${glows(set) && shader.uniforms.globalBloom ? GLOW_ONLY : ""}`);
 }

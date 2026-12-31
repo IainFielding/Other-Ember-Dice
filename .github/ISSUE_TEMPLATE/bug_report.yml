@@ -1,0 +1,106 @@
+name: Bug report
+description: Some dice don't look or work as they should.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug in **Sogrom's Ember Dice**.
+
+        Before you file, please try again with **only** this module and Dice So Nice turned on. Many problems turn out to be a conflict with another module.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem, and what you expected instead. A screenshot or short video helps a lot, and you can drag one in here.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Pick the set in Dice So Nice's settings
+        2. Type /roll 1d20 in chat
+        3. The die has no numbers on it
+    validations:
+      required: true
+
+  - type: input
+    id: dice
+    attributes:
+      label: Which dice?
+      description: The name of the set, and the die if it's only one, such as the d20. Say "all" if it's every set.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: What's it about?
+      options:
+        - How the dice look
+        - Movement, glow or trails
+        - Coins
+        - Hidden rolls
+        - Settings
+        - Slow or stuttering
+        - Installing or updating
+        - Something else, or not sure
+    validations:
+      required: true
+
+  - type: input
+    id: module-version
+    attributes:
+      label: Module version
+      description: Shown beside the module's name in Manage Modules.
+    validations:
+      required: true
+
+  - type: input
+    id: dsn-version
+    attributes:
+      label: Dice So Nice version
+      description: Shown in the same list. It needs to be 7.0.0 or later.
+    validations:
+      required: true
+
+  - type: input
+    id: foundry-version
+    attributes:
+      label: Foundry VTT version
+      description: It needs to be version 14.
+    validations:
+      required: true
+
+  - type: input
+    id: system
+    attributes:
+      label: Game system and version
+      description: Such as D&D Fifth Edition, and its version.
+
+  - type: input
+    id: computer
+    attributes:
+      label: Browser and graphics card
+      description: Such as Chrome or the Foundry app, and the graphics card if you know it. It matters most when dice look wrong or run slowly.
+
+  - type: textarea
+    id: console
+    attributes:
+      label: Console errors
+      description: Press F12, open the Console tab, make the problem happen again, then paste any red text here.
+      render: text
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmations
+      options:
+        - label: It still happens with only this module and Dice So Nice turned on.
+        - label: I searched the existing issues, and this hasn't been reported yet.
+          required: true
