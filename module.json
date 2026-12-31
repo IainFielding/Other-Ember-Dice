@@ -39,10 +39,6 @@
       {
         "id": "ember",
         "type": "module"
-      },
-      {
-        "id": "ember-lunar-dice",
-        "type": "module"
       }
     ]
   },
