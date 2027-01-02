@@ -1,0 +1,9 @@
+/* Dice So Nice's window for a set's options has no space between them, so two lists in a row touch. This is only for our sets */
+[data-systemsettings^="sogrom-ember-dice-"] .form-group + .form-group {
+  margin-top: 0.5rem;
+}
+
+/* A tick box is given two thirds of its row, which leaves longer names on two lines. This lets the name have all but the box */
+[data-systemsettings^="sogrom-ember-dice-"] .form-group:has(input[type="checkbox"]) > :not(label) {
+  flex: 0 0 2rem;
+}

@@ -17,6 +17,9 @@
   "esmodules": [
     "scripts/main.mjs"
   ],
+  "styles": [
+    "scripts/options.css"
+  ],
   "languages": [
     {
       "lang": "en",
